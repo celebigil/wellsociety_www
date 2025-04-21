@@ -143,8 +143,9 @@ export default function SocialLifeIntro() {
         {benefits.map((benefit, index) => (
           <div 
             key={benefit.id}
-            ref={el => {
+            ref={(el: HTMLDivElement | null) => {
               benefitRefs.current[index] = el;
+              return undefined;
             }}
             className="mb-16 opacity-0 text-center"
           >

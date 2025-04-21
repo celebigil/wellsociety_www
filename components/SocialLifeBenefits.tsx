@@ -123,12 +123,18 @@ export default function SocialLifeBenefits() {
         {benefits.map((benefit, index) => (
           <div 
             key={benefit.id}
-            ref={(el) => (contentRefs.current[index] = el)}
+            ref={(el: HTMLDivElement | null) => {
+              contentRefs.current[index] = el;
+              return undefined;
+            }}
             className={`mb-10 transition-opacity duration-300 ${activeIndex === index ? 'opacity-100' : 'opacity-0'}`}
           >
             <div className="flex items-center mb-4">
               <span 
-                ref={(el) => (numberRefs.current[index] = el)}
+                ref={(el: HTMLSpanElement | null) => {
+                  numberRefs.current[index] = el;
+                  return undefined;
+                }}
                 className="font-din text-gold text-[32px] mr-4 w-12 font-medium"
               >
                 00
