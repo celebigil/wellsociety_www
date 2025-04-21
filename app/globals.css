@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import './fonts/stylesheet.css';
+
+:root {
+  --ff-condensed: 'Matiere Condensed';
+  --ff-din: 'DIN';
+  --ff-body: 'FT Regola Neue';
+}
+
+/* Custom scrollbar styling */
+html {
+  @apply bg-black;
+}
+
+body {
+  @apply text-white bg-black min-h-screen;
+}
+
+/* reusable utilities */
+.font-condensed {
+  font-family: var(--ff-condensed);
+}
+.font-din {
+  font-family: var(--ff-din);
+}
+.font-body {
+  font-family: var(--ff-body);
+}
+
+.nav-link {
+  @apply font-din text-[16px] leading-[22px] font-medium text-gold
+         transition-[color,font-size,font-family] duration-300 ease-out;
+}
+
+.nav-link--active {
+  @apply font-condensed text-[32px] leading-[22px] font-light text-white;
+}
+
+h1 {
+  @apply font-condensed text-[64px] font-light text-white;
+}
+
+.big-text {
+  @apply font-din text-[36px] font-medium;
+}
+
+.body-text {
+  @apply font-body text-[20px] leading-[30px] font-normal text-white;
+} 

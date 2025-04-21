@@ -1,0 +1,27 @@
+@font-face {
+    font-family: 'Matiere Condensed';
+    src: url('Matiere-CondensedLight.woff2') format('woff2'),
+        url('Matiere-CondensedLight.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'FT Regola Neue';
+    src: url('FTRegolaNeue-Regular.woff2') format('woff2'),
+        url('FTRegolaNeue-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DIN';
+    src: url('DIN-Medium.woff2') format('woff2'),
+        url('DIN-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
