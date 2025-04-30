@@ -31,7 +31,7 @@ body {
 }
 
 .nav-link {
-  @apply font-din text-[16px] leading-[22px] font-medium text-gold
+  @apply font-din text-[16px] leading-[22px] font-medium
          transition-[color,font-size,font-family] duration-300 ease-out;
 }
 
@@ -48,5 +48,5 @@ h1 {
 }
 
 .body-text {
-  @apply font-body text-[20px] leading-[30px] font-normal text-white;
-} 
+  @apply font-body text-[20px] leading-[30px] font-normal;
+}

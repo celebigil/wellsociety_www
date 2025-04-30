@@ -1,4 +1,4 @@
-// File: C:\vscode\well-society\app\page.tsx
+// File: C:\Users\Admin\Desktop\JC\projects\well-society-landing\app\page.tsx
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
