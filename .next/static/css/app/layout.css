@@ -1,3 +1,70 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./node_modules/locomotive-scroll/dist/locomotive-scroll.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! locomotive-scroll v4.1.3 | MIT License | https://github.com/locomotivemtl/locomotive-scroll */
+html.has-scroll-smooth {
+  overflow: hidden; }
+
+html.has-scroll-dragging {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none; }
+
+.has-scroll-smooth body {
+  overflow: hidden; }
+
+.has-scroll-smooth [data-scroll-container] {
+  min-height: 100vh; }
+
+[data-scroll-direction="horizontal"] [data-scroll-container] {
+  height: 100vh;
+  display: inline-block;
+  white-space: nowrap; }
+
+[data-scroll-direction="horizontal"] [data-scroll-section] {
+  display: inline-block;
+  vertical-align: top;
+  white-space: nowrap;
+  height: 100%; }
+
+.c-scrollbar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 11px;
+  height: 100%;
+  transform-origin: center right;
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 0; }
+  .c-scrollbar:hover {
+    transform: scaleX(1.45); }
+  .c-scrollbar:hover, .has-scroll-scrolling .c-scrollbar, .has-scroll-dragging .c-scrollbar {
+    opacity: 1; }
+  [data-scroll-direction="horizontal"] .c-scrollbar {
+    width: 100%;
+    height: 10px;
+    top: auto;
+    bottom: 0;
+    transform: scaleY(1); }
+    [data-scroll-direction="horizontal"] .c-scrollbar:hover {
+      transform: scaleY(1.3); }
+
+.c-scrollbar_thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: black;
+  opacity: 0.5;
+  width: 7px;
+  border-radius: 10px;
+  margin: 2px;
+  cursor: grab; }
+  .has-scroll-dragging .c-scrollbar_thumb {
+    cursor: grabbing; }
+  [data-scroll-direction="horizontal"] .c-scrollbar_thumb {
+    right: auto;
+    bottom: 0; }
+
 /*!**********************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./app/fonts/stylesheet.css ***!
   \**********************************************************************************************************************************************************************************************************************************************************************/
@@ -28,6 +95,176 @@
     font-display: swap;
 }
 
+
+/*!*************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./app/css/components/hero.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************/
+.background-video {
+  transform-origin: center;
+  overflow: hidden;
+  width: calc(100% - 77% * var(--hero-scroll-progress)); /* 100% → 20% */
+  height: calc(
+    100% - (100% - 13rem) * var(--hero-scroll-progress)
+  ); /* 100% → 12rem */
+  border-radius: calc(50px * var(--hero-scroll-progress));
+  margin-top: calc(0rem - 1.5rem * var(--hero-scroll-progress));
+}
+
+.background-video iframe {
+  min-height: calc(100% + 75% * var(--hero-scroll-progress)); /* 100% → 150% */
+}
+
+h1.relative.font-hero {
+  display: flex;
+  transition: 0.5s ease filter;
+  left: calc(0rem - 14rem * var(--hero-scroll-progress));
+  filter: blur(calc(12px * var(--hero-scroll-blur)));
+}
+
+span.relative.parenthesis {
+  display: flex;
+  justify-content: space-between;
+}
+
+span.society {
+  position: relative;
+  left: calc(0% + 100% * var(--hero-scroll-progress));
+}
+
+/*!***************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./app/css/components/wedont.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************/
+.words-carousel:after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #253990;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 57, 144, 0) 0%,
+    rgba(37, 57, 144, 1) 90%
+  );
+  pointer-events: none;
+}
+
+.words-carousel:before {
+  position: absolute;
+  content: "";
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #253990;
+
+  background: linear-gradient(
+    0,
+    rgba(37, 57, 144, 0) 0%,
+    rgba(37, 57, 144, 1) 50%
+  );
+  pointer-events: none;
+}
+
+.words {
+  transform: translateY(calc(var(--wedont-scroll-progress) * 64rem * -1));
+}
+
+/*!*****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./app/css/components/services.css ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************/
+/* Background transition from beige to cyan */
+.services-bg {
+  background-color: rgb(var(--color-beige));
+  transition: background-color 0.5s ease;
+}
+
+.services-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(var(--color-cyan));
+  opacity: var(--services-bg-transition);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.5s ease;
+}
+
+/* Carousel highlights styling */
+.highlights-carousel {
+  text-align: center;
+}
+
+.highlights-carousel::after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-beige), 0) 0%,
+    rgba(var(--color-beige), 1) 90%
+  );
+}
+
+.highlights-carousel::before {
+  position: absolute;
+  content: "";
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    0,
+    rgba(var(--color-beige), 0) 0%,
+    rgba(var(--color-beige), 1) 50%
+  );
+}
+
+/* Adjusting gradient colors in second half of scroll */
+.services-content-2 .highlights-carousel::after {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-cyan), 0) 0%,
+    rgba(var(--color-cyan), 1) 90%
+  );
+}
+
+.services-content-2 .highlights-carousel::before {
+  background: linear-gradient(
+    0,
+    rgba(var(--color-cyan), 0) 0%,
+    rgba(var(--color-cyan), 1) 50%
+  );
+}
+
+/* First carousel movement */
+.in-person-highlights {
+  transform: translateY(
+    calc(var(--services-first-highlights-progress) * 32rem * -1)
+  );
+  transition: transform 0.3s ease-out;
+}
+
+/* Second carousel movement */
+.virtual-highlights {
+  transform: translateY(
+    calc(var(--services-second-highlights-progress) * 32rem * -1)
+  );
+  transition: transform 0.3s ease-out;
+}
 
 /*!*************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./app/globals.css ***!
@@ -533,47 +770,50 @@ video {
 [hidden]:where(:not([hidden="until-found"])) {
   display: none;
 }
-.container {
-  width: 100%;
+.font-hero {
+  font-family: "Matiere Condensed", sans-serif;
+  font-size: 12rem;
+  line-height: normal;
+  font-weight: 300;
+  line-height: 1;
+  font-family: var(--ff-condensed);
+    text-wrap: balance;
+    text-edge: cap;
+    leading-trim: both;
 }
-@media (min-width: 640px) {
-
-  .container {
-    max-width: 640px;
-  }
+.font-h1 {
+  font-family: "Matiere Condensed", sans-serif;
+  font-size: 8.4rem;
+  line-height: normal;
+  font-weight: 300;
+  line-height: 1;
+  font-family: var(--ff-condensed);
+    text-wrap: balance;
+    text-edge: cap;
+    leading-trim: both;
 }
-@media (min-width: 768px) {
-
-  .container {
-    max-width: 768px;
-  }
+.font-body-text {
+  font-family: "FT Regola Neue", serif;
+  font-size: 2.2rem;
+  line-height: normal;
+  font-weight: 400;
+  font-family: var(--ff-body);
+    text-edge: cap;
+    leading-trim: both;
 }
-@media (min-width: 1024px) {
-
-  .container {
-    max-width: 1024px;
-  }
-}
-@media (min-width: 1280px) {
-
-  .container {
-    max-width: 1280px;
-  }
-}
-@media (min-width: 1536px) {
-
-  .container {
-    max-width: 1536px;
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 .pointer-events-none {
   pointer-events: none;
-}
-.pointer-events-auto {
-  pointer-events: auto;
-}
-.visible {
-  visibility: visible;
 }
 .fixed {
   position: fixed;
@@ -584,18 +824,8 @@ video {
 .relative {
   position: relative;
 }
-.inset-0 {
-  inset: 0px;
-}
-.inset-y-0 {
-  top: 0px;
-  bottom: 0px;
-}
-.bottom-10 {
-  bottom: 2.5rem;
-}
-.bottom-\[20\%\] {
-  bottom: 20%;
+.bottom-\[6rem\] {
+  bottom: 6rem;
 }
 .left-0 {
   left: 0px;
@@ -603,14 +833,11 @@ video {
 .left-1\/2 {
   left: 50%;
 }
-.left-10 {
-  left: 2.5rem;
+.left-\[100\%\] {
+  left: 100%;
 }
-.right-0 {
-  right: 0px;
-}
-.right-\[10\%\] {
-  right: 10%;
+.left-\[6rem\] {
+  left: 6rem;
 }
 .top-0 {
   top: 0px;
@@ -618,46 +845,33 @@ video {
 .top-1\/2 {
   top: 50%;
 }
-.top-10 {
-  top: 2.5rem;
+.top-\[-0\.1em\] {
+  top: -0.1em;
 }
-.top-\[30vh\] {
-  top: 30vh;
+.top-\[-1rem\] {
+  top: -1rem;
 }
-.z-0 {
-  z-index: 0;
+.top-\[0\.1em\] {
+  top: 0.1em;
+}
+.top-\[1\.2rem\] {
+  top: 1.2rem;
+}
+.top-\[6rem\] {
+  top: 6rem;
 }
 .z-10 {
   z-index: 10;
 }
-.z-20 {
-  z-index: 20;
-}
 .z-50 {
   z-index: 50;
-}
-.mx-2 {
-  margin-left: 0.5rem;
-  margin-right: 0.5rem;
 }
 .mx-auto {
   margin-left: auto;
   margin-right: auto;
 }
-.mb-10 {
-  margin-bottom: 2.5rem;
-}
-.mb-12 {
-  margin-bottom: 3rem;
-}
 .mb-16 {
   margin-bottom: 4rem;
-}
-.mb-20 {
-  margin-bottom: 5rem;
-}
-.mb-4 {
-  margin-bottom: 1rem;
 }
 .mb-6 {
   margin-bottom: 1.5rem;
@@ -665,35 +879,20 @@ video {
 .mb-8 {
   margin-bottom: 2rem;
 }
-.ml-1 {
-  margin-left: 0.25rem;
-}
-.ml-16 {
-  margin-left: 4rem;
-}
-.ml-3 {
-  margin-left: 0.75rem;
-}
-.ml-4 {
+.ml-\[1rem\] {
   margin-left: 1rem;
 }
-.mr-3 {
-  margin-right: 0.75rem;
-}
-.mr-4 {
-  margin-right: 1rem;
+.mr-\[1\.5rem\] {
+  margin-right: 1.5rem;
 }
 .mt-12 {
   margin-top: 3rem;
 }
-.mt-8 {
-  margin-top: 2rem;
+.mt-\[12rem\] {
+  margin-top: 12rem;
 }
-.mt-auto {
-  margin-top: auto;
-}
-.inline-block {
-  display: inline-block;
+.block {
+  display: block;
 }
 .flex {
   display: flex;
@@ -701,173 +900,97 @@ video {
 .inline-flex {
   display: inline-flex;
 }
-.grid {
-  display: grid;
-}
-.hidden {
-  display: none;
-}
-.h-\[150vh\] {
-  height: 150vh;
-}
-.h-\[56\.25vw\] {
-  height: 56.25vw;
-}
-.h-\[64px\] {
-  height: 64px;
-}
-.h-\[8\.85vw\] {
-  height: 8.85vw;
-}
-.h-auto {
-  height: auto;
-}
-.h-dvh {
+.h-\[100dvh\] {
   height: 100dvh;
 }
-.h-full {
-  height: 100%;
+.h-\[11\.5rem\] {
+  height: 11.5rem;
+}
+.h-\[14\.1rem\] {
+  height: 14.1rem;
+}
+.h-\[14\.7rem\] {
+  height: 14.7rem;
+}
+.h-\[250dvh\] {
+  height: 250dvh;
+}
+.h-\[250svh\] {
+  height: 250svh;
+}
+.h-\[3\.6rem\] {
+  height: 3.6rem;
+}
+.h-\[500dvh\] {
+  height: 500dvh;
+}
+.h-\[56\.25\%\] {
+  height: 56.25%;
+}
+.h-\[5rem\] {
+  height: 5rem;
+}
+.h-\[7rem\] {
+  height: 7rem;
 }
 .h-screen {
   height: 100vh;
 }
-.max-h-\[90\%\] {
-  max-height: 90%;
+.max-h-full {
+  max-height: 100%;
 }
-.min-h-\[100dvh\] {
-  min-height: 100dvh;
+.w-\[21\.5rem\] {
+  width: 21.5rem;
 }
-.min-h-\[50vh\] {
-  min-height: 50vh;
+.w-\[27\.4rem\] {
+  width: 27.4rem;
 }
-.min-h-\[60vh\] {
-  min-height: 60vh;
+.w-\[3\.9rem\] {
+  width: 3.9rem;
 }
-.min-h-\[70vh\] {
-  min-height: 70vh;
+.w-\[42\.8rem\] {
+  width: 42.8rem;
 }
-.w-0 {
-  width: 0px;
-}
-.w-1\/2 {
-  width: 50%;
-}
-.w-12 {
-  width: 3rem;
-}
-.w-\[240px\] {
-  width: 240px;
-}
-.w-\[80\%\] {
-  width: 80%;
-}
-.w-auto {
-  width: auto;
-}
-.w-dvw {
-  width: 100dvw;
+.w-\[52rem\] {
+  width: 52rem;
 }
 .w-full {
   width: 100%;
 }
-.min-w-\[177\.77vh\] {
-  min-width: 177.77vh;
+.min-w-\[177\.77\%\] {
+  min-width: 177.77%;
 }
-.max-w-2xl {
-  max-width: 42rem;
+.max-w-\[77rem\] {
+  max-width: 77rem;
 }
-.max-w-3xl {
-  max-width: 48rem;
+.max-w-\[80rem\] {
+  max-width: 80rem;
 }
-.max-w-4xl {
-  max-width: 56rem;
-}
-.max-w-\[280px\] {
-  max-width: 280px;
-}
-.max-w-lg {
-  max-width: 32rem;
-}
-.max-w-none {
-  max-width: none;
-}
-.max-w-xl {
-  max-width: 36rem;
-}
-.shrink {
-  flex-shrink: 1;
-}
-.-translate-x-1\/2 {
-  --tw-translate-x: -50%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-.-translate-y-1\/2 {
-  --tw-translate-y: -50%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-.-translate-y-\[70vh\] {
-  --tw-translate-y: -70vh;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+.max-w-full {
+  max-width: 100%;
 }
 .translate-x-\[-50\%\] {
   --tw-translate-x: -50%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-.translate-x-\[-5vw\] {
-  --tw-translate-x: -5vw;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-.translate-x-\[5vw\] {
-  --tw-translate-x: 5vw;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 .translate-y-\[-50\%\] {
   --tw-translate-y: -50%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
-.translate-y-full {
-  --tw-translate-y: 100%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-.scale-\[0\.12\] {
-  --tw-scale-x: 0.12;
-  --tw-scale-y: 0.12;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
 .transform {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-.grid-cols-1 {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
 }
 .flex-col {
   flex-direction: column;
 }
-.place-content-center {
-  place-content: center;
-}
 .items-center {
   align-items: center;
 }
-.justify-end {
-  justify-content: flex-end;
+.items-baseline {
+  align-items: baseline;
 }
 .justify-center {
   justify-content: center;
-}
-.justify-between {
-  justify-content: space-between;
-}
-.gap-6 {
-  gap: 1.5rem;
-}
-.gap-8 {
-  gap: 2rem;
-}
-.space-y-4 > :not([hidden]) ~ :not([hidden]) {
-  --tw-space-y-reverse: 0;
-  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
-  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
 }
 .space-y-5 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-y-reverse: 0;
@@ -880,251 +1003,57 @@ video {
 .whitespace-nowrap {
   white-space: nowrap;
 }
-.rounded-\[100px\] {
-  border-radius: 100px;
-}
-.rounded-lg {
-  border-radius: 0.5rem;
-}
-.border {
-  border-width: 1px;
-}
-.border-t {
-  border-top-width: 1px;
-}
-.border-white\/10 {
-  border-color: rgb(255 255 255 / 0.1);
-}
-.border-white\/20 {
-  border-color: rgb(255 255 255 / 0.2);
-}
-.bg-\[\#1c2375\] {
+.bg-beige {
   --tw-bg-opacity: 1;
-  background-color: rgb(28 35 117 / var(--tw-bg-opacity, 1));
-}
-.bg-black {
-  --tw-bg-opacity: 1;
-  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
-}
-.bg-black\/30 {
-  background-color: rgb(0 0 0 / 0.3);
-}
-.bg-black\/40 {
-  background-color: rgb(0 0 0 / 0.4);
-}
-.bg-black\/50 {
-  background-color: rgb(0 0 0 / 0.5);
-}
-.bg-black\/70 {
-  background-color: rgb(0 0 0 / 0.7);
+  background-color: rgb(221 211 185 / var(--tw-bg-opacity, 1));
 }
 .bg-blue {
   --tw-bg-opacity: 1;
   background-color: rgb(37 57 144 / var(--tw-bg-opacity, 1));
 }
-.bg-gold {
-  --tw-bg-opacity: 1;
-  background-color: rgb(255 191 48 / var(--tw-bg-opacity, 1));
-}
-.bg-grey {
-  --tw-bg-opacity: 1;
-  background-color: rgb(204 204 204 / var(--tw-bg-opacity, 1));
-}
-.bg-white\/10 {
-  background-color: rgb(255 255 255 / 0.1);
-}
-.bg-cover {
-  background-size: cover;
-}
-.bg-center {
-  background-position: center;
-}
-.object-contain {
-  -o-object-fit: contain;
-     object-fit: contain;
-}
-.object-cover {
-  -o-object-fit: cover;
-     object-fit: cover;
-}
-.object-center {
-  -o-object-position: center;
-     object-position: center;
-}
-.px-12 {
-  padding-left: 3rem;
-  padding-right: 3rem;
-}
-.px-16 {
-  padding-left: 4rem;
-  padding-right: 4rem;
-}
-.px-6 {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
 .px-8 {
   padding-left: 2rem;
   padding-right: 2rem;
 }
-.py-20 {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+.px-\[1rem\] {
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
-.py-24 {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+.px-\[3rem\] {
+  padding-left: 3rem;
+  padding-right: 3rem;
 }
-.py-4 {
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-.py-5 {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-}
-.pb-16 {
-  padding-bottom: 4rem;
-}
-.pr-\[15vw\] {
-  padding-right: 15vw;
-}
-.pt-12 {
-  padding-top: 3rem;
-}
-.pt-24 {
-  padding-top: 6rem;
+.pb-\[2rem\] {
+  padding-bottom: 2rem;
 }
 .text-center {
   text-align: center;
 }
-.text-right {
-  text-align: right;
+.text-\[1\.1em\] {
+  font-size: 1.1em;
 }
-.align-super {
-  vertical-align: super;
+.text-\[1\.5rem\] {
+  font-size: 1.5rem;
 }
-.font-body {
-  font-family: "FT Regola Neue", serif;
+.text-\[2\.5rem\] {
+  font-size: 2.5rem;
 }
-.font-condensed {
-  font-family: "Matiere Condensed", sans-serif;
+.text-\[3rem\] {
+  font-size: 3rem;
 }
-.font-din {
-  font-family: DIN, sans-serif;
+.text-\[5rem\] {
+  font-size: 5rem;
 }
-.text-\[10px\] {
-  font-size: 10px;
-}
-.text-\[120px\] {
-  font-size: 120px;
-}
-.text-\[14px\] {
-  font-size: 14px;
-}
-.text-\[16px\] {
-  font-size: 16px;
-}
-.text-\[18px\] {
-  font-size: 18px;
-}
-.text-\[20px\] {
-  font-size: 20px;
-}
-.text-\[24px\] {
-  font-size: 24px;
-}
-.text-\[30px\] {
-  font-size: 30px;
-}
-.text-\[32px\] {
-  font-size: 32px;
-}
-.text-\[40px\] {
-  font-size: 40px;
-}
-.text-\[48px\] {
-  font-size: 48px;
-}
-.text-\[54px\] {
-  font-size: 54px;
-}
-.text-\[56px\] {
-  font-size: 56px;
-}
-.text-\[64px\] {
-  font-size: 64px;
-}
-.text-\[8\.85vw\] {
-  font-size: 8.85vw;
-}
-.text-\[80px\] {
-  font-size: 80px;
-}
-.text-sm {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-.font-light {
-  font-weight: 300;
-}
-.font-medium {
-  font-weight: 500;
-}
-.font-normal {
-  font-weight: 400;
-}
-.uppercase {
-  text-transform: uppercase;
-}
-.leading-\[1\.1\] {
-  line-height: 1.1;
-}
-.leading-\[130\%\] {
-  line-height: 130%;
-}
-.leading-\[1\] {
-  line-height: 1;
-}
-.leading-\[30px\] {
-  line-height: 30px;
-}
-.leading-none {
-  line-height: 1;
-}
-.leading-tight {
-  line-height: 1.25;
-}
-.tracking-\[0\.6px\] {
-  letter-spacing: 0.6px;
-}
-.tracking-wider {
-  letter-spacing: 0.05em;
+.font-bold {
+  font-weight: 700;
 }
 .text-black {
   --tw-text-opacity: 1;
   color: rgb(0 0 0 / var(--tw-text-opacity, 1));
 }
-.text-blue {
-  --tw-text-opacity: 1;
-  color: rgb(37 57 144 / var(--tw-text-opacity, 1));
-}
-.text-gold {
-  --tw-text-opacity: 1;
-  color: rgb(255 191 48 / var(--tw-text-opacity, 1));
-}
 .text-white {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
-}
-.text-white\/60 {
-  color: rgb(255 255 255 / 0.6);
-}
-.text-white\/70 {
-  color: rgb(255 255 255 / 0.7);
-}
-.text-white\/80 {
-  color: rgb(255 255 255 / 0.8);
 }
 .opacity-0 {
   opacity: 0;
@@ -1135,12 +1064,8 @@ video {
 .opacity-90 {
   opacity: 0.9;
 }
-.blur {
-  --tw-blur: blur(8px);
-  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
-}
-.filter {
-  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+.mix-blend-difference {
+  mix-blend-mode: difference;
 }
 .transition {
   transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
@@ -1159,17 +1084,23 @@ video {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
-.duration-300 {
-  transition-duration: 300ms;
+.duration-1000 {
+  transition-duration: 1000ms;
 }
 .duration-700 {
   transition-duration: 700ms;
 }
 
 :root {
-  --ff-condensed: 'Matiere Condensed';
-  --ff-din: 'DIN';
-  --ff-body: 'FT Regola Neue';
+  --ff-condensed: "Matiere Condensed";
+  --ff-din: "DIN";
+  --ff-body: "FT Regola Neue";
+  --hero-scroll-progress: 0;
+}
+
+html,
+body {
+  font-size: clamp(8px, 0.57vw, 13px);
 }
 
 /* Custom scrollbar styling */
@@ -1185,6 +1116,8 @@ body {
   --tw-text-opacity: 1;
   color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
+
+/* Typography custom classes */
 
 /* reusable utilities */
 .font-condensed {
@@ -1223,8 +1156,6 @@ h1 {
   font-family: "Matiere Condensed", sans-serif;
   font-size: 64px;
   font-weight: 300;
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
   font-family: var(--ff-condensed);
 }
 
@@ -1243,85 +1174,125 @@ h1 {
   font-family: var(--ff-body);
 }
 
-.hover\:bg-blue\/80:hover {
-  background-color: rgb(37 57 144 / 0.8);
+/* Locomotive Scroll Styles */
+html.has-scroll-smooth {
+  overflow: hidden;
 }
 
-.hover\:bg-white:hover {
-  --tw-bg-opacity: 1;
-  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+html.has-scroll-dragging {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
 }
 
-.hover\:text-gold:hover {
-  --tw-text-opacity: 1;
-  color: rgb(255 191 48 / var(--tw-text-opacity, 1));
+.has-scroll-smooth body {
+  overflow: hidden;
+}
+
+.has-scroll-smooth [data-scroll-container] {
+  min-height: 100vh;
+}
+
+[data-scroll-direction="horizontal"] [data-scroll-container] {
+  height: 100vh;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-scroll-direction="horizontal"] [data-scroll-section] {
+  display: inline-block;
+  vertical-align: top;
+  white-space: nowrap;
+  height: 100%;
+}
+
+.c-scrollbar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 11px;
+  height: 100%;
+  transform-origin: center right;
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 0;
+}
+
+.c-scrollbar:hover {
+  transform: scaleX(1.45);
+}
+
+.c-scrollbar:hover,
+.has-scroll-scrolling .c-scrollbar,
+.has-scroll-dragging .c-scrollbar {
+  opacity: 1;
+}
+
+[data-scroll-direction="horizontal"] .c-scrollbar {
+  width: 100%;
+  height: 10px;
+  top: auto;
+  bottom: 0;
+  transform: scaleY(1);
+}
+
+[data-scroll-direction="horizontal"] .c-scrollbar:hover {
+  transform: scaleY(1.3);
+}
+
+.c-scrollbar_thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #000;
+  opacity: 0.5;
+  width: 7px;
+  border-radius: 10px;
+  margin: 2px;
+  cursor: grab;
+}
+
+.has-scroll-dragging .c-scrollbar_thumb {
+  cursor: grabbing;
+}
+
+[data-scroll-direction="horizontal"] .c-scrollbar_thumb {
+  right: auto;
+  bottom: 0;
+}
+
+.circular-text {
+  position: fixed;
+  bottom: 6rem;
+  right: 6rem;
+  z-index: 50;
+  font-family: "FT Regola Neue", serif;
+  line-height: 1px;
+  mix-blend-mode: difference;
+  font-family: var(--ff-body);
+  margin: 0 auto;
+  border-radius: 50%;
+  width: 16rem;
+  height: 16rem;
+  color: #fff;
+  font-weight: 400;
+  text-align: center;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  -webkit-transform-origin: 50% 50%;
+}
+
+.circular-text span {
+  position: absolute;
+  display: inline-block;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  font-size: 24px;
+  transition: all 0.5s cubic-bezier(0, 0, 0, 1);
 }
 
 .hover\:opacity-100:hover {
   opacity: 1;
-}
-
-.focus\:border-gold:focus {
-  --tw-border-opacity: 1;
-  border-color: rgb(255 191 48 / var(--tw-border-opacity, 1));
-}
-
-.focus\:outline-none:focus {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-}
-
-@media (min-width: 768px) {
-
-  .md\:col-span-2 {
-    grid-column: span 2 / span 2;
-  }
-
-  .md\:mb-0 {
-    margin-bottom: 0px;
-  }
-
-  .md\:mt-0 {
-    margin-top: 0px;
-  }
-
-  .md\:w-1\/2 {
-    width: 50%;
-  }
-
-  .md\:grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .md\:flex-row {
-    flex-direction: row;
-  }
-
-  .md\:items-start {
-    align-items: flex-start;
-  }
-
-  .md\:space-x-12 > :not([hidden]) ~ :not([hidden]) {
-    --tw-space-x-reverse: 0;
-    margin-right: calc(3rem * var(--tw-space-x-reverse));
-    margin-left: calc(3rem * calc(1 - var(--tw-space-x-reverse)));
-  }
-
-  .md\:space-y-0 > :not([hidden]) ~ :not([hidden]) {
-    --tw-space-y-reverse: 0;
-    margin-top: calc(0px * calc(1 - var(--tw-space-y-reverse)));
-    margin-bottom: calc(0px * var(--tw-space-y-reverse));
-  }
-
-  .md\:pl-12 {
-    padding-left: 3rem;
-  }
-}
-
-@media (min-width: 1024px) {
-
-  .lg\:text-\[80px\] {
-    font-size: 80px;
-  }
 }
 

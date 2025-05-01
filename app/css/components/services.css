@@ -1,0 +1,89 @@
+/* Background transition from beige to cyan */
+.services-bg {
+  background-color: rgb(var(--color-beige));
+  transition: background-color 0.5s ease;
+}
+
+.services-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(var(--color-cyan));
+  opacity: var(--services-bg-transition);
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.5s ease;
+}
+
+/* Carousel highlights styling */
+.highlights-carousel {
+  text-align: center;
+}
+
+.highlights-carousel::after {
+  position: absolute;
+  content: "";
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-beige), 0) 0%,
+    rgba(var(--color-beige), 1) 90%
+  );
+}
+
+.highlights-carousel::before {
+  position: absolute;
+  content: "";
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    0,
+    rgba(var(--color-beige), 0) 0%,
+    rgba(var(--color-beige), 1) 50%
+  );
+}
+
+/* Adjusting gradient colors in second half of scroll */
+.services-content-2 .highlights-carousel::after {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--color-cyan), 0) 0%,
+    rgba(var(--color-cyan), 1) 90%
+  );
+}
+
+.services-content-2 .highlights-carousel::before {
+  background: linear-gradient(
+    0,
+    rgba(var(--color-cyan), 0) 0%,
+    rgba(var(--color-cyan), 1) 50%
+  );
+}
+
+/* First carousel movement */
+.in-person-highlights {
+  transform: translateY(
+    calc(var(--services-first-highlights-progress) * 32rem * -1)
+  );
+  transition: transform 0.3s ease-out;
+}
+
+/* Second carousel movement */
+.virtual-highlights {
+  transform: translateY(
+    calc(var(--services-second-highlights-progress) * 32rem * -1)
+  );
+  transition: transform 0.3s ease-out;
+}

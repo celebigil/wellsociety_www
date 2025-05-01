@@ -1,72 +1,35 @@
-'use client';
+"use client";
 
-import ConciergeForm from '@/components/ConciergeForm';
-import CtaFooter from '@/components/CtaFooter';
-import ExperienceTagline from '@/components/ExperienceTagline';
-import HeroVideoVisuals, { type HeroVideoVisualsHandle } from '@/components/HeroVideoVisuals';
-import MembershipHero from '@/components/MembershipHero';
-import ServicesRail from '@/components/ServicesRail';
-import SideNav from '@/components/SideNav';
-import SocialLifeIntro from '@/components/SocialLifeIntro';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useEffect, useRef } from 'react';
+import Experience from "@/components/Experience";
+import SideNav from "@/components/SideNav";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Hero from "@/components/Hero";
+import Services from "@/components/Services";
+import WeDont from "@/components/WeDont";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
-  const heroVisualsRef = useRef<HeroVideoVisualsHandle>(null);
-  const mainRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!heroVisualsRef.current || !mainRef.current) return;
-
-    const heroTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: mainRef.current,
-        start: 'top top',
-        end: '+=400%',
-        scrub: 1,
-        pin: '#hero-video-container',
-        pinSpacing: false,
-        onUpdate: self => {
-          const progress = self.progress;
-          let stateIndex = Math.min(4, Math.floor(progress * 5));
-          heroVisualsRef.current?.animateToState(stateIndex);
-        },
-      },
-    });
-
-    return () => {
-      heroTimeline.scrollTrigger?.kill();
-    };
-  }, []);
-
   return (
     <>
       <SideNav />
-      <main ref={mainRef} className={`relative`}>
-        <div id="hero-video-container" className="h-dvh relative">
-          <HeroVideoVisuals ref={heroVisualsRef} />
-        </div>
-        <section id="services" className="relative z-20 bg-grey h-dvh">
-          <ServicesRail />
+      <main className={`relative`}>
+        <section
+          id="hero-video-container"
+          className="relative"
+          data-scroll-section
+        >
+          <Hero />
         </section>
-
-        <section id="experience" data-anchor="experience">
-          <ExperienceTagline />
+        <section id="wedont" className="relative" data-scroll-section>
+          <WeDont />
         </section>
-        <section id="membership" data-anchor="membership">
-          <MembershipHero />
+        <section id="services" className="relative" data-scroll-section>
+          <Services />
         </section>
-        <section id="social" data-anchor="social">
-          <SocialLifeIntro />
-        </section>
-        <section id="concierge" data-anchor="concierge">
-          <ConciergeForm />
-        </section>
-        <section id="footer" data-anchor="footer">
-          <CtaFooter />
+        <section id="experience" data-anchor="experience" data-scroll-section>
+          <Experience />
         </section>
       </main>
     </>

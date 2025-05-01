@@ -1,0 +1,31 @@
+.background-video {
+  transform-origin: center;
+  overflow: hidden;
+  width: calc(100% - 77% * var(--hero-scroll-progress)); /* 100% → 20% */
+  height: calc(
+    100% - (100% - 13rem) * var(--hero-scroll-progress)
+  ); /* 100% → 12rem */
+  border-radius: calc(50px * var(--hero-scroll-progress));
+  margin-top: calc(0rem - 1.5rem * var(--hero-scroll-progress));
+}
+
+.background-video iframe {
+  min-height: calc(100% + 75% * var(--hero-scroll-progress)); /* 100% → 150% */
+}
+
+h1.relative.font-hero {
+  display: flex;
+  transition: 0.5s ease filter;
+  left: calc(0rem - 14rem * var(--hero-scroll-progress));
+  filter: blur(calc(12px * var(--hero-scroll-blur)));
+}
+
+span.relative.parenthesis {
+  display: flex;
+  justify-content: space-between;
+}
+
+span.society {
+  position: relative;
+  left: calc(0% + 100% * var(--hero-scroll-progress));
+}
