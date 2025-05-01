@@ -5,21 +5,21 @@ import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
 import Image from "next/image";
 
 const inPersonHighlights = [
-  "ADVANCED DIAGNOSTICS",
-  "HYPERBARIC CHAMBER",
-  "COLD PLUNGE & SAUNA",
-  "IV & EXOSOME THERAPIES",
+  "Advanced Diagnostics",
+  "Hyperbaric Chamber",
+  "Cold Plunge & Sauna",
+  "IV & Exosome Therapies",
 ];
 
 const virtualHighlights = [
-  "VIRTUAL CONSULTATIONS",
-  "PERSONALIZED PROTOCOLS",
-  "NATIONWIDE REACH",
-  "STANDARDIZED QUALITY & CARE",
+  "Virtual Consultations",
+  "Personalized Protocols",
+  "Nationwide Reach",
+  "Standardized Quality & Care",
 ];
 
 const Services = () => {
-  const [bgColor, setBgColor] = useState("bg-beige");
+  const [backgroundColor, setBackgroundColor] = useState("bg-beige");
   const stickyTargetRef = useRef<HTMLDivElement>(null);
   const contentRef1 = useRef<HTMLDivElement>(null);
   const contentRef2 = useRef<HTMLDivElement>(null);
@@ -75,11 +75,11 @@ const Services = () => {
           secondHighlightsProgress.toString()
         );
 
-        // Change background at halfway point
+        // Background color switch at 50% scroll
         if (rawProgress >= 0.5) {
-          setBgColor("bg-cyan");
+          setBackgroundColor("bg-cyan");
         } else {
-          setBgColor("bg-beige");
+          setBackgroundColor("bg-beige");
         }
 
         // Show first content in first half
@@ -123,7 +123,7 @@ const Services = () => {
 
   return (
     <div
-      className={`relative h-[500dvh] w-full overflow-hidden ${bgColor} transition-colors duration-1000`}
+      className={`relative h-[500dvh] w-full overflow-hidden ${backgroundColor} transition-colors duration-300`}
       ref={stickyTargetRef}
       id="services-sticky-target"
       data-scroll
@@ -137,127 +137,97 @@ const Services = () => {
         data-scroll-sticky
         data-scroll-target="#services-sticky-target"
       >
-        {/* First Content Block - In-person services */}
-        <div
-          ref={contentRef1}
-          className="services-content-1 relative max-w-[80rem] mx-auto px-8 opacity-0 transition-opacity duration-1000 flex"
-        >
-          <div className="w-2/3 pr-8">
-            <h2 className="font-h2 mb-8">
-              The future of wellness has a guest list
-              <br />
-              <span className="text-[3rem]">— And it starts in Miami</span>
-            </h2>
+        <div className="container mx-auto px-[8rem]">
+          {/* First Content Block - In-person services */}
+          <div
+            ref={contentRef1}
+            className="services-content-1 relative opacity-0 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]"
+          >
+            <div className="content-left max-w-[62rem]">
+              <h2 className="font-h2 mb-[10.6rem]">
+                The future of wellness has a guest list
+                <br />
+                <span>— And it starts in Miami</span>
+              </h2>
 
-            <p className="font-body-text max-w-[77rem] mb-16">
-              Designed for those who expect their biology to keep up with their
-              ambition, we've created a high-performance ecosystem where
-              bio-optimization and deep personal care are non-negotiables. Our
-              team of MDs and performance experts combine advanced diagnostics
-              with breakthrough interventions to help you feel sharper, recover
-              faster, and live longer.
-            </p>
+              <p className="font-body-text mb-[10.6rem]">
+                Designed for those who expect their biology to keep up with
+                their ambition, we've created a high-performance ecosystem where
+                bio-optimization and deep personal care are non-negotiables. Our
+                team of MDs and performance experts combine advanced diagnostics
+                with breakthrough interventions to help you feel sharper,
+                recover faster, and live longer.
+              </p>
 
-            <div className="key-highlights mt-12">
-              <h3 className="font-din font-medium mb-6">KEY HIGHLIGHTS:</h3>
+              <div className="key-highlights">
+                <h3 className="font-din text-[22px] font-medium uppercase mb-[2rem] text-black">
+                  KEY HIGHLIGHTS:
+                </h3>
 
-              <div className="flex items-center">
-                <span className="text-[5rem] mr-8">(</span>
-                <div className="highlights-carousel relative overflow-hidden h-[5rem] flex-1">
-                  <div
-                    className="in-person-highlights relative inline-flex flex-col"
-                    data-scroll
-                    data-scroll-repeat
-                    data-scroll-offset="10%, 0"
-                  >
+                <div className="highlights-carousel relative overflow-hidden h-[5rem]">
+                  <div className="in-person-highlights relative inline-flex flex-col">
                     {inPersonHighlights.map((highlight, index) => (
-                      <span
-                        key={index}
-                        className="block pb-[2rem] font-h1"
-                        data-scroll
-                        data-scroll-repeat
-                        data-scroll-offset="10%, 0"
-                      >
+                      <span key={index} className="block pb-[2rem] font-h1">
                         {highlight}
                       </span>
                     ))}
                   </div>
                 </div>
-                <span className="text-[5rem] ml-8">)</span>
               </div>
             </div>
-          </div>
 
-          <div className="w-1/3 relative">
-            <div className="absolute top-0 right-0">
+            <div className="content-right">
               <Image
                 src="/images/services-1.png"
-                alt="In-person services"
-                width={400}
-                height={600}
-                className="object-contain"
+                alt="Advanced wellness services"
+                width={500}
+                height={500}
+                className="w-auto h-auto object-contain"
               />
             </div>
           </div>
-        </div>
 
-        {/* Second Content Block - Virtual services */}
-        <div
-          ref={contentRef2}
-          className="services-content-2 relative max-w-[80rem] mx-auto px-8 opacity-0 transition-opacity duration-1000 flex"
-        >
-          <div className="w-2/3 pr-8">
-            <h2 className="font-h2 mb-8">
-              Premium Wellness That Reaches
-              <br />
-              Beyond Zip Codes
-            </h2>
+          {/* Second Content Block - Virtual services */}
+          <div
+            ref={contentRef2}
+            className="services-content-2 relative opacity-0 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]"
+          >
+            <div className="content-left max-w-[62rem]">
+              <h2 className="font-h2 mb-[10.6rem]">
+                Premium Wellness That Reaches Beyond Zip Codes
+              </h2>
 
-            <p className="font-body-text max-w-[77rem] mb-16">
-              Our virtual practice delivers lab-based protocols, premium
-              peptides, and personalized wellness — all with the rigor of
-              in-clinic care. This is a new standard in remote health, delivered
-              to your door.
-            </p>
+              <p className="font-body-text mb-[10.6rem]">
+                Our virtual practice delivers lab-based protocols, premium
+                peptides, and personalized wellness — all with the rigor of
+                in-clinic care. This is a new standard in remote health,
+                delivered to your door.
+              </p>
 
-            <div className="key-highlights mt-12">
-              <h3 className="font-din font-medium mb-6">KEY HIGHLIGHTS:</h3>
+              <div className="key-highlights">
+                <h3 className="font-din text-[22px] font-medium uppercase mb-[2rem] text-black">
+                  KEY HIGHLIGHTS:
+                </h3>
 
-              <div className="flex items-center">
-                <span className="text-[5rem] mr-8">(</span>
-                <div className="highlights-carousel relative overflow-hidden h-[5rem] flex-1">
-                  <div
-                    className="virtual-highlights relative inline-flex flex-col"
-                    data-scroll
-                    data-scroll-repeat
-                    data-scroll-offset="10%, 0"
-                  >
+                <div className="highlights-carousel relative overflow-hidden h-[5rem]">
+                  <div className="virtual-highlights relative inline-flex flex-col">
                     {virtualHighlights.map((highlight, index) => (
-                      <span
-                        key={index}
-                        className="block pb-[2rem] font-h1"
-                        data-scroll
-                        data-scroll-repeat
-                        data-scroll-offset="10%, 0"
-                      >
+                      <span key={index} className="block pb-[2rem] font-h1">
                         {highlight}
                       </span>
                     ))}
                   </div>
                 </div>
-                <span className="text-[5rem] ml-8">)</span>
               </div>
             </div>
-          </div>
 
-          <div className="w-1/3 relative">
-            <div className="absolute top-0 right-0">
+            <div className="content-right">
               <Image
                 src="/images/services-2.png"
-                alt="Virtual services"
-                width={400}
-                height={600}
-                className="object-contain"
+                alt="Premium virtual wellness services"
+                width={500}
+                height={500}
+                className="w-auto h-auto object-contain"
               />
             </div>
           </div>
