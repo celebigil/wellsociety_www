@@ -227,7 +227,7 @@ const Hero = () => {
               </svg>
             </span>
             <span
-              className={`tm absolute top-0 left-[100%] ml-[1rem] text-[3rem] ${
+              className={`tm absolute top-0 left-[100%] ml-[1rem] ${
                 isTextWhite ? "opacity-100" : "opacity-0"
               }`}
             >
@@ -236,7 +236,7 @@ const Hero = () => {
           </h1>
           <div
             ref={contentRef}
-            className="absolute mt-[12rem] opacity-0 transition-opacity duration-1000"
+            className="absolute mt-[16rem] opacity-0 transition-opacity duration-1000"
           >
             <p className="font-body-text max-w-[77rem] mx-auto">
               This is wellness reimagined as a lifestyle — where performance

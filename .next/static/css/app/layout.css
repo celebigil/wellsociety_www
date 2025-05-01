@@ -198,7 +198,9 @@ span.society {
 
 /* Carousel highlights styling */
 .highlights-carousel {
-  text-align: center;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
 }
 
 .highlights-carousel::after {
@@ -212,48 +214,31 @@ span.society {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(var(--color-beige), 0) 0%,
-    rgba(var(--color-beige), 1) 90%
+    rgba(237, 229, 220, 0) 0%,
+    rgba(237, 229, 220, 1) 90%
   );
 }
 
 .highlights-carousel::before {
   position: absolute;
   content: "";
-  bottom: 100%;
+  top: -100%;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
-    0,
-    rgba(var(--color-beige), 0) 0%,
-    rgba(var(--color-beige), 1) 50%
-  );
-}
-
-/* Adjusting gradient colors in second half of scroll */
-.services-content-2 .highlights-carousel::after {
-  background: linear-gradient(
-    180deg,
-    rgba(var(--color-cyan), 0) 0%,
-    rgba(var(--color-cyan), 1) 90%
-  );
-}
-
-.services-content-2 .highlights-carousel::before {
-  background: linear-gradient(
-    0,
-    rgba(var(--color-cyan), 0) 0%,
-    rgba(var(--color-cyan), 1) 50%
+    0deg,
+    rgba(237, 229, 220, 0) 0%,
+    rgba(237, 229, 220, 1) 90%
   );
 }
 
 /* First carousel movement */
 .in-person-highlights {
   transform: translateY(
-    calc(var(--services-first-highlights-progress) * 32rem * -1)
+    calc(var(--services-first-highlights-progress) * -12rem)
   );
   transition: transform 0.3s ease-out;
 }
@@ -261,9 +246,26 @@ span.society {
 /* Second carousel movement */
 .virtual-highlights {
   transform: translateY(
-    calc(var(--services-second-highlights-progress) * 32rem * -1)
+    calc(var(--services-second-highlights-progress) * -12rem)
   );
   transition: transform 0.3s ease-out;
+}
+
+/* Adjusting gradient colors for second section */
+.services-content-2 .highlights-carousel::after {
+  background: linear-gradient(
+    180deg,
+    rgba(213, 243, 240, 0) 0%,
+    rgba(213, 243, 240, 1) 90%
+  );
+}
+
+.services-content-2 .highlights-carousel::before {
+  background: linear-gradient(
+    0deg,
+    rgba(213, 243, 240, 0) 0%,
+    rgba(213, 243, 240, 1) 90%
+  );
 }
 
 /*!*************************************************************************************************************************************************************************************************************************************************************!*\
@@ -792,6 +794,28 @@ video {
     text-edge: cap;
     leading-trim: both;
 }
+.font-h2 {
+  font-family: "Matiere Condensed", sans-serif;
+  font-size: 6.4rem;
+  line-height: normal;
+  font-weight: 300;
+  line-height: 1;
+  font-family: var(--ff-condensed);
+    text-wrap: balance;
+    text-edge: cap;
+    leading-trim: both;
+}
+.font-h3 {
+  font-family: "Matiere Condensed", sans-serif;
+  font-size: 5.4rem;
+  line-height: normal;
+  font-weight: 300;
+  line-height: 1;
+  font-family: var(--ff-condensed);
+    text-wrap: balance;
+    text-edge: cap;
+    leading-trim: both;
+}
 .font-body-text {
   font-family: "FT Regola Neue", serif;
   font-size: 2.2rem;
@@ -860,6 +884,9 @@ video {
 .top-\[6rem\] {
   top: 6rem;
 }
+.right-0 {
+  right: 0px;
+}
 .z-10 {
   z-index: 10;
 }
@@ -890,6 +917,9 @@ video {
 }
 .mt-\[12rem\] {
   margin-top: 12rem;
+}
+.mt-\[16rem\] {
+  margin-top: 16rem;
 }
 .block {
   display: block;
@@ -957,6 +987,12 @@ video {
 .w-full {
   width: 100%;
 }
+.w-1\/3 {
+  width: 33.333333%;
+}
+.w-2\/3 {
+  width: 66.666667%;
+}
 .min-w-\[177\.77\%\] {
   min-width: 177.77%;
 }
@@ -1011,6 +1047,14 @@ video {
   --tw-bg-opacity: 1;
   background-color: rgb(37 57 144 / var(--tw-bg-opacity, 1));
 }
+.bg-cyan {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 237 239 / var(--tw-bg-opacity, 1));
+}
+.object-contain {
+  -o-object-fit: contain;
+     object-fit: contain;
+}
 .px-8 {
   padding-left: 2rem;
   padding-right: 2rem;
@@ -1025,6 +1069,9 @@ video {
 }
 .pb-\[2rem\] {
   padding-bottom: 2rem;
+}
+.pr-8 {
+  padding-right: 2rem;
 }
 .text-center {
   text-align: center;
