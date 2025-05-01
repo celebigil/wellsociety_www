@@ -1,0 +1,59 @@
+.experience-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  transform: scale(calc(1 + 0.15 * var(--experience-progress)));
+  transform-origin: center;
+  transition: transform 0.1s ease;
+}
+
+.experience-horizontal-wrapper {
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.experience-horizontal-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.experience-content-wrapper {
+  position: relative;
+  display: flex;
+  width: 200vw;
+  height: 100%;
+  transform: translateX(calc(-100vw * var(--experience-progress)));
+  transition: transform 0.1s ease;
+}
+
+.experience-section {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.experience-section h2 {
+  max-width: 100%;
+  position: relative;
+  z-index: 5;
+  color: white;
+  text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+}
+
+.experience-section p {
+  max-width: 77rem;
+  position: relative;
+  z-index: 5;
+  color: white;
+  text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure content is visible over the background image */
+.experience-section h2,
+.experience-section p {
+  text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+}

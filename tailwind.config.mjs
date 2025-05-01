@@ -33,7 +33,7 @@ export default {
             textTransform: "uppercase",
           },
         ],
-        body: ["2.2rem", { lineHeight: "normal", fontWeight: "400" }],
+        body: ["2.2rem", { lineHeight: "normal", fontWeight: "300" }],
       },
     },
   },

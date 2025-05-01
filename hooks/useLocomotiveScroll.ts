@@ -21,6 +21,12 @@ export function useLocomotiveScroll() {
       getDirection: true,
       getSpeed: true,
       class: "is-inview",
+      smartphone: {
+        smooth: true,
+      },
+      tablet: {
+        smooth: true,
+      },
     });
 
     // Save the instance to our ref

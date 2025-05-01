@@ -35,4 +35,8 @@
 
 .words {
   transform: translateY(calc(var(--wedont-scroll-progress) * 64rem * -1));
+
+  @media (max-width: 768px) {
+    transform: translateY(calc(var(--wedont-scroll-progress) * 37rem * -1));
+  }
 }

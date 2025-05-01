@@ -96,7 +96,7 @@ const WeDont = () => {
       >
         <div className="wedont-content relative max-w-[80rem] mx-auto px-8">
           <h2
-            className="relative font-h1 flex items-baseline justify-center h-[7rem] z-10 whitespace-nowrap"
+            className="relative font-h1 text-[24px] md:text-[8.4rem] flex items-baseline justify-center h-[7rem] z-10 whitespace-nowrap"
             data-scroll
             data-scroll-repeat
             data-scroll-offset="10%, 0"

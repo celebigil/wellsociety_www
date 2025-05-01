@@ -3,20 +3,23 @@
   overflow: hidden;
   width: calc(100% - 77% * var(--hero-scroll-progress)); /* 100% → 20% */
   height: calc(
-    100% - (100% - 13rem) * var(--hero-scroll-progress)
-  ); /* 100% → 12rem */
+    100% - (100% - 13em) * var(--hero-scroll-progress)
+  ); /* 100% → 12em */
   border-radius: calc(50px * var(--hero-scroll-progress));
-  margin-top: calc(0rem - 1.5rem * var(--hero-scroll-progress));
+  margin-top: calc(0em - 1.5em * var(--hero-scroll-progress));
+
+  @media (max-width: 768px) {
+    margin-top: calc(0vw - 19vw * var(--hero-scroll-progress));
+  }
 }
 
 .background-video iframe {
   min-height: calc(100% + 75% * var(--hero-scroll-progress)); /* 100% → 150% */
 }
 
-h1.relative.font-hero {
-  display: flex;
+h1.hero-title {
   transition: 0.5s ease filter;
-  left: calc(0rem - 14rem * var(--hero-scroll-progress));
+  left: calc(0em - 14em * var(--hero-scroll-progress));
   filter: blur(calc(12px * var(--hero-scroll-blur)));
 }
 

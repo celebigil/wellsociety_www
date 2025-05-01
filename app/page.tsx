@@ -1,12 +1,12 @@
 "use client";
 
-import Experience from "@/components/Experience";
 import SideNav from "@/components/SideNav";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
 import WeDont from "@/components/WeDont";
+import Services from "@/components/Services";
+import Experience from "@/components/Experience";
 
 gsap.registerPlugin(ScrollTrigger);
 

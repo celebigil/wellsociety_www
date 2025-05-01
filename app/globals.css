@@ -6,6 +6,7 @@
 @import "./css/components/hero.css";
 @import "./css/components/wedont.css";
 @import "./css/components/services.css";
+@import "./css/components/experience.css";
 
 :root {
   --ff-condensed: "Matiere Condensed";
@@ -16,7 +17,7 @@
 
 html,
 body {
-  font-size: clamp(8px, 0.57vw, 13px);
+  font-size: clamp(6px, 0.57vw, 13px);
 }
 
 /* Custom scrollbar styling */
@@ -39,6 +40,7 @@ body {
 
   .font-h1 {
     @apply font-condensed text-h1 font-light leading-none;
+    @apply md:text-h1 text-[48px];
     text-wrap: balance;
     text-edge: cap;
     leading-trim: both;
@@ -46,6 +48,7 @@ body {
 
   .font-h2 {
     @apply font-condensed text-h2 font-light leading-none;
+    @apply md:text-h2 text-[32px];
     text-wrap: balance;
     text-edge: cap;
     leading-trim: both;
@@ -53,6 +56,7 @@ body {
 
   .font-h3 {
     @apply font-condensed text-h3 font-light leading-none;
+    @apply md:text-h3 text-[32px];
     text-wrap: balance;
     text-edge: cap;
     leading-trim: both;
@@ -60,11 +64,13 @@ body {
 
   .font-h4 {
     @apply font-din text-h4 font-medium uppercase;
+    @apply md:text-h4 text-[18px];
     text-wrap: balance;
   }
 
   .font-body-text {
     @apply font-body text-body font-normal;
+    @apply md:text-body text-[16px];
     text-edge: cap;
     leading-trim: both;
   }

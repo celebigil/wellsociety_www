@@ -1,53 +1,29 @@
-"use client";
-
+import React from "react";
 import Logo from "@/components/Logo";
-import { LocomotiveScrollProvider } from "@/context/LocomotiveScrollContext";
-import { gsap } from "gsap";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { TextPlugin } from "gsap/TextPlugin";
-import React, { useEffect } from "react";
+import { Metadata } from "next";
 import "./globals.css";
-import CircularText from "@/components/CircularText";
-import Head from "next/head";
+import ClientLayout from "./client-layout";
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, TextPlugin);
+// Metadata can only be exported from a server component
+export const metadata: Metadata = {
+  title: "Well (Society)",
+  description:
+    "This is wellness reimagined as a lifestyle — where performance meets culture.",
+  viewport: "width=device-width, initial-scale=1",
+  icons: {
+    icon: "/favicon.ico",
+  },
+};
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  useEffect(() => {
-    const resizeObserver = new ResizeObserver(() => {
-      ScrollTrigger.refresh();
-    });
-
-    resizeObserver.observe(document.body);
-
-    return () => {
-      resizeObserver.disconnect();
-    };
-  }, []);
-
   return (
     <html lang="en">
       <body>
-        <Head>
-          <title>Well (Society)</title>
-          <meta
-            name="description"
-            content="This is wellness reimagined as a lifestyle — where performance meets culture."
-          />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <link rel="icon" href="/favicon.ico" />
-        </Head>
-        <Logo />
-        <LocomotiveScrollProvider>{children}</LocomotiveScrollProvider>
-        <CircularText
-          text="AGE ON YOUR OWN TERMS * "
-          className="circular-text"
-        />
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

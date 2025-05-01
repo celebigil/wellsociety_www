@@ -100,25 +100,25 @@ const Hero = () => {
       data-scroll-offset="100%, 0"
     >
       <div
-        className="absolute h-[100dvh] w-full top-0 left-0 flex items-center justify-center"
+        className="absolute h-[100dvh] w-full top-0 left-0 flex flex-col md:flex-row items-center justify-center text-[0.6vw] md:text-[1rem]"
         data-scroll
         data-scroll-sticky
         data-scroll-target="#hero-sticky-target"
       >
         <div className="background-video absolute max-w-full max-h-full">
           <iframe
-            src="https://player.vimeo.com/video/1077372009?h=08f5193e23&autoplay=1&loop=1&background=1&muted=1"
+            src="https://player.vimeo.com/video/1080593161?h=9906b87f77&autoplay=1&loop=1&background=1&muted=1"
             className="absolute top-1/2 left-1/2 w-full h-[56.25%] min-w-[177.77%] transform translate-x-[-50%] translate-y-[-50%] pointer-events-none -z-100"
             allow="autoplay; fullscreen; picture-in-picture"
             loading="eager"
             title="Hero video"
           ></iframe>
         </div>
-        <div className="hero-content relative">
-          <h1 className="relative font-hero">
+        <div className="hero-content relative mt-[-30em] md:mt-0">
+          <h1 className="hero-title relative flex text-[0.6vw] md:text-[1rem]">
             <span className="sr-only">Well Society</span>
             <svg
-              className="w-[27.4rem] h-[11.5rem]"
+              className="w-[27.4em] h-[11.5em]"
               width="274"
               height="115"
               viewBox="0 0 274 115"
@@ -143,9 +143,9 @@ const Hero = () => {
               />
             </svg>
 
-            <span className="relative parenthesis px-[1rem] w-[52rem] top-[-1rem]">
+            <span className="relative parenthesis px-[1em] w-[52em] top-[-1em]">
               <svg
-                className="w-[3.9rem] h-[14.7rem]"
+                className="w-[3.9em] h-[14.7em]"
                 width="39"
                 height="147"
                 viewBox="0 0 39 147"
@@ -159,7 +159,7 @@ const Hero = () => {
               </svg>
               <span className="society">
                 <svg
-                  className="w-[42.8rem] h-[14.1rem] relative top-[1.2rem]"
+                  className="w-[42.8em] h-[14.1em] relative top-[1.2em]"
                   width="428"
                   height="141"
                   viewBox="0 0 428 141"
@@ -213,7 +213,7 @@ const Hero = () => {
                 </svg>
               </span>
               <svg
-                className="w-[3.9rem] h-[14.7rem]"
+                className="w-[3.9em] h-[14.7em]"
                 width="39"
                 height="147"
                 viewBox="0 0 39 147"
@@ -227,24 +227,23 @@ const Hero = () => {
               </svg>
             </span>
             <span
-              className={`tm absolute top-0 left-[100%] ml-[1rem] ${
+              className={`tm absolute top-0 left-[100%] text-[3.5em] ${
                 isTextWhite ? "opacity-100" : "opacity-0"
               }`}
             >
               TM
             </span>
           </h1>
-          <div
-            ref={contentRef}
-            className="absolute mt-[16rem] opacity-0 transition-opacity duration-1000"
-          >
-            <p className="font-body-text max-w-[77rem] mx-auto">
-              This is wellness reimagined as a lifestyle — where performance
-              meets culture. Science-backed personalized protocols live
-              alongside curated spaces built to support both your biology and
-              your ambition.
-            </p>
-          </div>
+        </div>
+        <div
+          ref={contentRef}
+          className="absolute mt-[50em] md:mt-[32em] opacity-0 transition-opacity duration-1000 w-full"
+        >
+          <p className="font-body-text px-[24px] md:px-0 max-w-full md:max-w-[77rem] mx-auto w-full text-center">
+            This is wellness reimagined as a lifestyle — where performance meets
+            culture. Science-backed personalized protocols live alongside
+            curated spaces built to support both your biology and your ambition.
+          </p>
         </div>
       </div>
     </div>

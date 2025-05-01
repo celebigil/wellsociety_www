@@ -8,11 +8,10 @@ import {
   useRef,
   useState,
 } from "react";
-import LocomotiveScroll from "locomotive-scroll";
 import "locomotive-scroll/dist/locomotive-scroll.css";
 
 interface LocomotiveScrollContextType {
-  scroll: LocomotiveScroll | null;
+  scroll: any | null;
   containerRef: React.RefObject<HTMLDivElement>;
 }
 
@@ -26,57 +25,86 @@ export function LocomotiveScrollProvider({
   children: ReactNode;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [scroll, setScroll] = useState<LocomotiveScroll | null>(null);
+  const [scroll, setScroll] = useState<any | null>(null);
 
   useEffect(() => {
-    if (!containerRef.current) {
-      console.log("Container ref not available yet");
-      return;
+    // Dynamically import Locomotive Scroll only on the client side
+    let locomotiveScroll: any = null;
+
+    const initScroll = async () => {
+      if (!containerRef.current) {
+        console.log("Container ref not available yet");
+        return;
+      }
+
+      console.log("Initializing Locomotive Scroll");
+
+      try {
+        // Dynamic import to avoid SSR issues
+        const LocomotiveScroll = (await import("locomotive-scroll")).default;
+
+        // Create the scroll instance
+        locomotiveScroll = new LocomotiveScroll({
+          el: containerRef.current,
+          smooth: true,
+          multiplier: 1,
+          lerp: 0.1,
+          getDirection: true,
+          getSpeed: true,
+          class: "is-inview",
+          smartphone: {
+            smooth: true,
+          },
+          tablet: {
+            smooth: true,
+          },
+        });
+
+        console.log("Locomotive Scroll instance created", locomotiveScroll);
+        setScroll(locomotiveScroll);
+
+        // Initial update
+        setTimeout(() => {
+          locomotiveScroll.update();
+          console.log("Initial update called");
+        }, 500);
+      } catch (error) {
+        console.error("Failed to initialize Locomotive Scroll:", error);
+      }
+    };
+
+    // Only run on client-side
+    if (typeof window !== "undefined") {
+      initScroll();
     }
 
-    console.log("Initializing Locomotive Scroll");
-
-    // Create the scroll instance
-    const locomotiveScroll = new LocomotiveScroll({
-      el: containerRef.current,
-      smooth: true,
-      multiplier: 1,
-      lerp: 0.1,
-      getDirection: true,
-      getSpeed: true,
-      class: "is-inview",
-    });
-
-    console.log("Locomotive Scroll instance created", locomotiveScroll);
-    setScroll(locomotiveScroll);
-
-    // Initial update
-    setTimeout(() => {
-      locomotiveScroll.update();
-      console.log("Initial update called");
-    }, 500);
-
-    // Event listeners
+    // Event listeners (only on client)
     const handleLoad = () => {
       console.log("Updating on load");
-      locomotiveScroll.update();
+      if (locomotiveScroll) locomotiveScroll.update();
     };
 
     const handleResize = () => {
       console.log("Updating on resize");
-      locomotiveScroll.update();
+      if (locomotiveScroll) locomotiveScroll.update();
     };
 
-    window.addEventListener("load", handleLoad);
-    window.addEventListener("resize", handleResize);
+    if (typeof window !== "undefined") {
+      window.addEventListener("load", handleLoad);
+      window.addEventListener("resize", handleResize);
+    }
 
     return () => {
       console.log("Cleaning up Locomotive Scroll");
-      window.removeEventListener("load", handleLoad);
-      window.removeEventListener("resize", handleResize);
+      if (typeof window !== "undefined") {
+        window.removeEventListener("load", handleLoad);
+        window.removeEventListener("resize", handleResize);
+      }
 
-      locomotiveScroll.destroy();
-      setScroll(null);
+      if (locomotiveScroll) {
+        locomotiveScroll.destroy();
+        setScroll(null);
+      }
     };
   }, []);
 

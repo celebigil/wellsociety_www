@@ -1,12 +1,16 @@
-declare module 'locomotive-scroll' {
+declare module "locomotive-scroll" {
   interface LocomotiveScrollOptions {
     el?: HTMLElement;
     name?: string;
-    offset?: [number, string] | [string, number] | [string, string] | [number, number];
+    offset?:
+      | [number, string]
+      | [string, number]
+      | [string, string]
+      | [number, number];
     repeat?: boolean;
     smooth?: boolean;
     initPosition?: { x: number; y: number };
-    direction?: 'vertical' | 'horizontal';
+    direction?: "vertical" | "horizontal";
     lerp?: number;
     getDirection?: boolean;
     getSpeed?: boolean;
@@ -21,9 +25,19 @@ declare module 'locomotive-scroll' {
     firefoxMultiplier?: number;
     touchMultiplier?: number;
     scrollFromAnywhere?: boolean;
-    gestureDirection?: 'vertical' | 'horizontal' | 'both';
+    gestureDirection?: "vertical" | "horizontal" | "both";
     reloadOnContextChange?: boolean;
     resetNativeScroll?: boolean;
+    smartphone?: {
+      smooth?: boolean;
+      direction?: "vertical" | "horizontal" | "both";
+      inertia?: number;
+    };
+    tablet?: {
+      smooth?: boolean;
+      direction?: "vertical" | "horizontal" | "both";
+      inertia?: number;
+    };
   }
 
   interface LocomotiveScrollEvents {
@@ -41,13 +55,19 @@ declare module 'locomotive-scroll' {
 
   export default class LocomotiveScroll {
     constructor(options?: LocomotiveScrollOptions);
-    
+
     destroy(): void;
     update(): void;
     stop(): void;
     start(): void;
-    scrollTo(target: HTMLElement | string | number, options?: ScrollToOptions): void;
-    on<K extends keyof LocomotiveScrollEvents>(event: K, callback: LocomotiveScrollEvents[K]): void;
+    scrollTo(
+      target: HTMLElement | string | number,
+      options?: ScrollToOptions
+    ): void;
+    on<K extends keyof LocomotiveScrollEvents>(
+      event: K,
+      callback: LocomotiveScrollEvents[K]
+    ): void;
     raf(time: number): void;
   }
-} 
+}
