@@ -132,16 +132,15 @@ const Services = () => {
       data-scroll-offset="100%, 0"
     >
       <div
-        className="absolute h-[100dvh] w-full top-0 left-0 flex items-center"
+        className="relative h-[100dvh] w-full top-0 left-0 container px-[8rem]"
         data-scroll
         data-scroll-sticky
         data-scroll-target="#services-sticky-target"
       >
-        <div className="container mx-auto px-[8rem]">
-          {/* First Content Block - In-person services */}
+        <div className="relative m-auto">
           <div
             ref={contentRef1}
-            className="services-content-1 relative opacity-0 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]"
+            className="services-content-1 absolute top-0 left-0 opacity-0 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]"
           >
             <div className="content-left max-w-[62rem]">
               <h2 className="font-h2 mb-[10.6rem]">
@@ -167,7 +166,10 @@ const Services = () => {
                 <div className="highlights-carousel relative overflow-hidden h-[5rem]">
                   <div className="in-person-highlights relative inline-flex flex-col">
                     {inPersonHighlights.map((highlight, index) => (
-                      <span key={index} className="block pb-[2rem] font-h1">
+                      <span
+                        key={index}
+                        className="block pb-[2rem] font-body-text"
+                      >
                         {highlight}
                       </span>
                     ))}
@@ -190,7 +192,7 @@ const Services = () => {
           {/* Second Content Block - Virtual services */}
           <div
             ref={contentRef2}
-            className="services-content-2 relative opacity-0 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]"
+            className="services-content-2 absolute top-0 left-0 opacity-0 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]"
           >
             <div className="content-left max-w-[62rem]">
               <h2 className="font-h2 mb-[10.6rem]">
@@ -212,7 +214,10 @@ const Services = () => {
                 <div className="highlights-carousel relative overflow-hidden h-[5rem]">
                   <div className="virtual-highlights relative inline-flex flex-col">
                     {virtualHighlights.map((highlight, index) => (
-                      <span key={index} className="block pb-[2rem] font-h1">
+                      <span
+                        key={index}
+                        className="block pb-[2rem] font-body-text"
+                      >
                         {highlight}
                       </span>
                     ))}
