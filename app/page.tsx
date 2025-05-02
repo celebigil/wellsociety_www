@@ -15,16 +15,14 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 export default function Home() {
   const isMobile = useIsMobile();
 
-  /*
-    if (isMobile === null) {
-      return null;
-    }
+  if (isMobile === null) {
+    return null;
+  }
 
-    
-    if (isMobile) {
-      return <MobileHome />;
-    }
-  */
+  if (isMobile) {
+    return <MobileHome />;
+  }
+
   return (
     <>
       <SideNav />
