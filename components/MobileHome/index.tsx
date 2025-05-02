@@ -18,9 +18,6 @@ const MobileHome = () => {
       <section id="wedont" className="relative" data-scroll-section>
         <WeDont />
       </section>
-      <section id="services" className="relative" data-scroll-section>
-        <Services />
-      </section>
       <section id="concierge" className="relative" data-scroll-section>
         <Concierge />
       </section>

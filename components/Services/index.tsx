@@ -161,7 +161,7 @@ const Services = () => {
           data-scroll-sticky
         >
           <ServicesContent2
-            className="services-content-2 lg:top-[-4rem] relative opacity-1 transition-opacity duration-1000 flex flex-row items-center gap-[18rem] w-full px-[26rem]"
+            className="services-content-2 relative opacity-1 transition-opacity duration-1000 flex flex-row items-center gap-[18rem] w-full px-[25px] lg:px-[26rem]"
             activeHighlightIndex={activeHighlightIndex2}
             highlights={virtualHighlightsData}
           />
