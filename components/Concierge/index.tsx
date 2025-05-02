@@ -119,7 +119,7 @@ export default function ConciergeForm() {
 
           {formStatus.message && (
             <div
-              className={`mb-6 p-4 rounded-lg ${
+              className={`text-[14px] lg:text-[1.6rem] mb-6 p-4 rounded-lg ${
                 formStatus.success
                   ? "bg-green-800/40 text-green-200"
                   : "bg-red-800/40 text-red-200"
