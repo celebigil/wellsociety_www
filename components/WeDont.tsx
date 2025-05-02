@@ -117,9 +117,9 @@ const WeDont = () => {
           </h2>
           <div
             ref={contentRef}
-            className="relative z-50 mt-[12rem] opacity-0 transition-opacity duration-1000"
+            className="relative z-50 mt-[12rem] opacity-0 transition-opacity duration-1000 hidden lg:block"
           >
-            <p className="font-body-text max-w-[77rem] mx-auto text-center">
+            <p className="font-body-text max-w-[77rem] mx-auto text-center ">
               We see aging as optional and optimization as essential. If you're
               not interested in average, you're in the right place.
             </p>
