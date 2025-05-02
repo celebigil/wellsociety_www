@@ -61,9 +61,15 @@ const Services = () => {
         const translateY1 =
           highlightsStickyProgress1 * -totalHighlightScrollDistRem1;
 
+        const adjustedProgress1 = Math.min(rawProgress1 / 0.8, 1);
+
         document.documentElement.style.setProperty(
           "--services1-highlights-translateY",
           `${translateY1}rem`
+        );
+        document.documentElement.style.setProperty(
+          "--services1-progress",
+          adjustedProgress1.toString()
         );
 
         const newActiveIndex1 = Math.round(
@@ -86,10 +92,15 @@ const Services = () => {
         );
         const translateY2 =
           highlightsStickyProgress2 * -totalHighlightScrollDistRem2;
+        const adjustedProgress2 = Math.min(rawProgress2 / 0.8, 1);
 
         document.documentElement.style.setProperty(
           "--services2-highlights-translateY",
           `${translateY2}rem`
+        );
+        document.documentElement.style.setProperty(
+          "--services2-progress",
+          adjustedProgress2.toString()
         );
 
         const newActiveIndex2 = Math.round(

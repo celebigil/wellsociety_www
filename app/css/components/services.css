@@ -54,16 +54,6 @@
   );
 }
 
-/* First carousel movement */
-.in-person-highlights {
-  transform: translateY(calc(var(--services1-progress) * 18.6rem * -1));
-}
-
-/* Second carousel movement */
-.virtual-highlights {
-  transform: translateY(calc(var(--services2-progress) * 18.6rem * -1));
-}
-
 .services-content-1 img {
   transform: rotate3d(1, 1, 1, calc(var(--services1-progress) * 30deg))
     rotateZ(calc(var(--services1-progress) * 15deg))
