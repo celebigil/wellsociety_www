@@ -112,7 +112,7 @@ export default function ConciergeForm() {
 
         <div className="container mx-auto px-[6rem] lg:px-6 relative z-20 max-w-[1024px]">
           <h2 className="font-condensed text-[32px] lg:text-[64px] text-white mb-12">
-            Concierge
+            Contact Us
           </h2>
 
           {formStatus.message && (

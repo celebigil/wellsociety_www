@@ -7,7 +7,7 @@ const sections = [
   { id: "experience", name: "Experience" },
   { id: "membership", name: "Membership" },
   { id: "social-life", name: "Social Life" },
-  { id: "concierge", name: "Concierge" },
+  { id: "concierge", name: "Contact Us" },
 ];
 
 export default function SideNav() {
