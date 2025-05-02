@@ -2,20 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-@import './fonts/stylesheet.css';
-@import './css/components/hero.css';
-@import './css/components/wedont.css';
-@import './css/components/services.css';
-@import './css/components/experience.css';
-@import './css/components/social-life.css';
+@import "./fonts/stylesheet.css";
+@import "./css/components/hero.css";
+@import "./css/components/wedont.css";
+@import "./css/components/services.css";
+@import "./css/components/experience.css";
+@import "./css/components/social-life.css";
+@import "./css/components/membership.css";
 
 :root {
-  --ff-condensed: 'Matiere Condensed';
-  --ff-din: 'DIN';
-  --ff-body: 'FT Regola Neue';
+  --ff-condensed: "Matiere Condensed";
+  --ff-din: "DIN";
+  --ff-body: "FT Regola Neue";
   --hero-scroll-progress: 0;
   --experience-progress: 0;
   --social-life-progress: 0;
+  --membership-progress: 0;
 }
 
 html,
@@ -91,24 +93,24 @@ body {
 }
 
 .nav-link {
-  @apply font-din text-[16px] leading-[22px] font-medium
+  @apply font-din text-[13px] leading-[22px] font-medium
          transition-[color,font-size,font-family] duration-300 ease-out;
 }
 
 .nav-link--active {
-  @apply font-condensed text-[32px] leading-[22px] font-light text-white;
+  @apply font-condensed text-[3.2rem] leading-[2.2rem] font-light text-white;
 }
 
 h1 {
-  @apply font-condensed text-[64px] font-light;
+  @apply font-condensed text-[6.4rem] font-light;
 }
 
 .big-text {
-  @apply font-din text-[36px] font-medium;
+  @apply font-din text-[3.6rem] font-medium;
 }
 
 .body-text {
-  @apply font-body text-[20px] leading-[30px] font-normal;
+  @apply font-body text-[2rem] leading-[30px] font-normal;
 }
 
 /* Locomotive Scroll Styles */
@@ -131,13 +133,13 @@ html.has-scroll-dragging {
   min-height: 100vh;
 }
 
-[data-scroll-direction='horizontal'] [data-scroll-container] {
+[data-scroll-direction="horizontal"] [data-scroll-container] {
   height: 100vh;
   display: inline-block;
   white-space: nowrap;
 }
 
-[data-scroll-direction='horizontal'] [data-scroll-section] {
+[data-scroll-direction="horizontal"] [data-scroll-section] {
   display: inline-block;
   vertical-align: top;
   white-space: nowrap;
@@ -165,7 +167,7 @@ html.has-scroll-dragging {
   opacity: 1;
 }
 
-[data-scroll-direction='horizontal'] .c-scrollbar {
+[data-scroll-direction="horizontal"] .c-scrollbar {
   width: 100%;
   height: 10px;
   top: auto;
@@ -173,7 +175,7 @@ html.has-scroll-dragging {
   transform: scaleY(1);
 }
 
-[data-scroll-direction='horizontal'] .c-scrollbar:hover {
+[data-scroll-direction="horizontal"] .c-scrollbar:hover {
   transform: scaleY(1.3);
 }
 
@@ -195,7 +197,7 @@ html.has-scroll-dragging {
   cursor: grabbing;
 }
 
-[data-scroll-direction='horizontal'] .c-scrollbar_thumb {
+[data-scroll-direction="horizontal"] .c-scrollbar_thumb {
   right: auto;
   bottom: 0;
 }
@@ -223,4 +225,30 @@ html.has-scroll-dragging {
   bottom: 0;
   font-size: 24px;
   transition: all 0.5s cubic-bezier(0, 0, 0, 1);
+}
+
+[data-scroll].animate,
+[data-scroll] h1.animate,
+[data-scroll] h2.animate,
+[data-scroll] h3.animate,
+[data-scroll] h4.animate,
+[data-scroll] p.animate,
+[data-scroll] ul.animate,
+[data-scroll] img.animate {
+  opacity: 0;
+  filter: blur(10px);
+  transition: 0.75s ease all;
+  transition-delay: 0.5s;
+}
+
+[data-scroll].animate.is-inview,
+[data-scroll].is-inview h1.animate,
+[data-scroll].is-inview h2.animate,
+[data-scroll].is-inview h3.animate,
+[data-scroll].is-inview h4.animate,
+[data-scroll].is-inview p.animate,
+[data-scroll].is-inview ul.animate,
+[data-scroll].is-inview img.animate {
+  opacity: 1;
+  filter: blur(0px);
 }

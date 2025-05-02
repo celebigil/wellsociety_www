@@ -1,28 +1,30 @@
-'use client';
+"use client";
 
-import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
-import { useEffect, useRef, useState } from 'react';
+import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
+import { useModal } from "@/context/ModalContext";
+import { useEffect, useRef, useState } from "react";
 
 const Hero = () => {
   const [isTextWhite, setIsTextWhite] = useState(true);
   const stickyTargetRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const { scroll } = useLocomotiveScroll();
+  const { openWaitlistModal } = useModal();
 
   useEffect(() => {
     if (!scroll) {
       return;
     }
-    document.documentElement.style.setProperty('--hero-scroll-progress', '0');
-    document.documentElement.style.setProperty('--hero-scroll-blur', '0');
+    document.documentElement.style.setProperty("--hero-scroll-progress", "0");
+    document.documentElement.style.setProperty("--hero-scroll-blur", "0");
 
     const handleScroll = (args: any) => {
       if (!args || !args.currentElements) {
         return;
       }
 
-      if (typeof args.currentElements['hero-section'] === 'object') {
-        const rawProgress = args.currentElements['hero-section'].progress;
+      if (typeof args.currentElements["hero-section"] === "object") {
+        const rawProgress = args.currentElements["hero-section"].progress;
 
         const adjustedProgress = Math.min(rawProgress / 0.5, 1);
         let blurProgress = 0;
@@ -39,26 +41,29 @@ const Hero = () => {
           blurProgress = 1 - adjustedProgress;
         }
 
-        document.documentElement.style.setProperty('--hero-scroll-blur', blurProgress.toString());
+        document.documentElement.style.setProperty(
+          "--hero-scroll-blur",
+          blurProgress.toString()
+        );
 
         document.documentElement.style.setProperty(
-          '--hero-scroll-progress',
+          "--hero-scroll-progress",
           adjustedProgress.toString()
         );
 
         if (contentRef.current) {
           if (rawProgress >= 0.5) {
-            contentRef.current.classList.add('opacity-100');
-            contentRef.current.classList.remove('opacity-0');
+            contentRef.current.classList.add("opacity-100");
+            contentRef.current.classList.remove("opacity-0");
           } else {
-            contentRef.current.classList.remove('opacity-100');
-            contentRef.current.classList.add('opacity-0');
+            contentRef.current.classList.remove("opacity-100");
+            contentRef.current.classList.add("opacity-0");
           }
         }
       }
     };
 
-    scroll.on('scroll', handleScroll);
+    scroll.on("scroll", handleScroll);
 
     setTimeout(() => {
       if (scroll) {
@@ -72,7 +77,7 @@ const Hero = () => {
   return (
     <div
       className={`relative h-[250svh] w-full bg-beige transition-color duration-1000 ${
-        isTextWhite ? 'text-white' : 'text-black'
+        isTextWhite ? "text-white" : "text-black"
       }`}
       ref={stickyTargetRef}
       id="hero-sticky-target"
@@ -210,7 +215,7 @@ const Hero = () => {
             </span>
             <span
               className={`tm absolute top-0 left-[100%] text-[3.5em] ${
-                isTextWhite ? 'opacity-100' : 'opacity-0'
+                isTextWhite ? "opacity-100" : "opacity-0"
               }`}
             >
               TM
@@ -222,10 +227,28 @@ const Hero = () => {
           className="absolute mt-[50em] md:mt-[32em] opacity-0 transition-opacity duration-1000 w-full"
         >
           <p className="font-body-text px-[24px] md:px-0 max-w-full md:max-w-[77rem] mx-auto w-full text-center">
-            This is wellness reimagined as a lifestyle — where performance meets culture.
-            Science-backed personalized protocols live alongside curated spaces built to support
-            both your biology and your ambition.
+            This is wellness reimagined as a lifestyle — where performance meets
+            culture. Science-backed personalized protocols live alongside
+            curated spaces built to support both your biology and your ambition.
           </p>
+
+          <div className="flex items-center justify-center mt-10 lg:mt-[2rem]">
+            <div className="flex items-center h-[3.75rem] animate">
+              <span className="font-body-text relative mr-[1.1rem] text-[3rem] leading-none">
+                (
+              </span>
+              <button
+                onClick={openWaitlistModal}
+                className="nav-link text-[18px] uppercase tracking-[0.02em]
+                         transition-colors duration-300 hover:text-blue-300 "
+              >
+                Click to join the waiting list
+              </button>
+              <span className="font-body-text relative ml-[1.1rem] text-[3rem] leading-none">
+                )
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

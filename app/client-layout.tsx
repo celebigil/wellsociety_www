@@ -1,19 +1,24 @@
-'use client';
+"use client";
 
-import CircularText from '@/components/CircularText';
-import Logo from '@/components/Logo';
-import { ArrowDown } from '@/components/icons/arrowdown';
-import { LocomotiveScrollProvider } from '@/context/LocomotiveScrollContext';
-import { useIsMobile } from '@/hooks/useIsMobile';
-import { gsap } from 'gsap';
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { TextPlugin } from 'gsap/TextPlugin';
-import React, { useEffect, useRef } from 'react';
+import CircularText from "@/components/CircularText";
+import Logo from "@/components/Logo";
+import { ArrowDown } from "@/components/icons/ArrowDown";
+import { LocomotiveScrollProvider } from "@/context/LocomotiveScrollContext";
+import { ModalProvider } from "@/context/ModalContext";
+import { useIsMobile } from "@/hooks/useIsMobile";
+import { gsap } from "gsap";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { TextPlugin } from "gsap/TextPlugin";
+import React, { useEffect, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, TextPlugin);
 
-export default function ClientLayout({ children }: { children: React.ReactNode }) {
+export default function ClientLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const isMobile = useIsMobile();
   const arrowContainerRef = useRef<HTMLDivElement>(null);
   const animationTimelineRef = useRef<gsap.core.Timeline | null>(null);
@@ -22,8 +27,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const cleanup = () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('touchstart', handleInteractionStart);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("touchstart", handleInteractionStart);
       if (inactivityTimerRef.current) {
         clearTimeout(inactivityTimerRef.current);
       }
@@ -32,7 +37,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         animationTimelineRef.current = null;
       }
       if (arrowContainerRef.current) {
-        gsap.set(arrowContainerRef.current, { clearProps: 'transform' });
+        gsap.set(arrowContainerRef.current, { clearProps: "transform" });
       }
     };
 
@@ -69,11 +74,13 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         .to(arrowContainerRef.current, {
           y: -10,
           duration: 0.8,
-          ease: 'sine.inOut',
+          ease: "sine.inOut",
         });
 
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      window.addEventListener('touchstart', handleInteractionStart, { passive: true });
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("touchstart", handleInteractionStart, {
+        passive: true,
+      });
 
       startAnimationTimer();
 
@@ -96,10 +103,15 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <Logo />
-      <LocomotiveScrollProvider>{children}</LocomotiveScrollProvider>
+      <LocomotiveScrollProvider>
+        <ModalProvider>{children}</ModalProvider>
+      </LocomotiveScrollProvider>
 
       {isMobile === false && (
-        <CircularText text="AGE ON YOUR OWN TERMS * " className="circular-text" />
+        <CircularText
+          text="AGE ON YOUR OWN TERMS * "
+          className="circular-text"
+        />
       )}
       {isMobile === true && (
         <div

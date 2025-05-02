@@ -1,0 +1,43 @@
+.membership-background img {
+  transform: scale(calc(1 + 0.1 * var(--membership-progress, 0)));
+  transition: transform 0.1s ease;
+}
+
+/* Modal styles */
+.membership-modal {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(5px);
+  }
+}
+
+.membership-modal-content {
+  animation: modalSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(30px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Focus styles for accessibility */
+.membership-modal input:focus,
+.membership-modal button:focus {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}

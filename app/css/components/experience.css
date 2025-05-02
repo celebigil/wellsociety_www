@@ -3,7 +3,8 @@
   width: 100%;
   height: 100%;
   z-index: 0;
-  transform: scale(calc(1 + 0.15 * var(--experience-progress)));
+  transform: scale(calc(1 + 0.2 * var(--experience-progress)))
+    translateX(calc(-1 * 10% * var(--experience-progress)));
   transform-origin: center;
   transition: transform 0.1s ease;
 }
@@ -26,7 +27,7 @@
   display: flex;
   width: 200vw;
   height: 100%;
-  transform: translateX(calc(-100vw * var(--experience-progress)));
+  transform: translateX(calc(-75vw * var(--experience-progress)));
   transition: transform 0.1s ease;
 }
 
@@ -56,4 +57,17 @@
 .experience-section h2,
 .experience-section p {
   text-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Apply blur and opacity transitions */
+.experience-section.first-section {
+  opacity: var(--experience-section1-opacity);
+  filter: blur(calc(12px * var(--experience-section1-blur)));
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.experience-section.second-section {
+  opacity: var(--experience-section2-opacity);
+  filter: blur(calc(12px * var(--experience-section2-blur)));
+  transition: opacity 0.2s ease, filter 0.2s ease;
 }
