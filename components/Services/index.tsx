@@ -1,72 +1,88 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
-import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
-import ServicesContent1 from "./ServicesContent1";
-import ServicesContent2 from "./ServicesContent2";
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import { useEffect, useState } from 'react';
+import ServicesContent1 from './ServicesContent1';
+import ServicesContent2 from './ServicesContent2';
+
+const inPersonHighlightsData = [
+  'Advanced Diagnostics',
+  'Hyperbaric Chamber',
+  'Cold Plunge & Sauna',
+  'IV & Exosome Therapies',
+];
+
+const virtualHighlightsData = [
+  'Virtual Consultations',
+  'Personalized Protocols',
+  'Nationwide Reach',
+  'Standardized Quality & Care',
+];
+
+const HIGHLIGHT_ITEM_HEIGHT_REM = 6;
+const numHighlights1 = inPersonHighlightsData.length;
+const numHighlights2 = virtualHighlightsData.length;
+const totalHighlightScrollDistRem1 =
+  numHighlights1 > 1 ? (numHighlights1 - 1) * HIGHLIGHT_ITEM_HEIGHT_REM : 0;
+const totalHighlightScrollDistRem2 =
+  numHighlights2 > 1 ? (numHighlights2 - 1) * HIGHLIGHT_ITEM_HEIGHT_REM : 0;
 
 const Services = () => {
-  const [backgroundColor, setBackgroundColor] = useState("bg-beige");
+  const [backgroundColor, setBackgroundColor] = useState('bg-beige');
+  const [activeHighlightIndex1, setActiveHighlightIndex1] = useState(0);
+  const [activeHighlightIndex2, setActiveHighlightIndex2] = useState(0);
   const { scroll } = useLocomotiveScroll();
 
-  // Set up scroll tracking
   useEffect(() => {
-    console.log("Services effect running, scroll instance:", scroll);
-
-    // Wait for Locomotive Scroll instance to be ready
     if (!scroll) {
-      console.log("No Locomotive Scroll instance available yet");
       return;
     }
 
-    // Initialize CSS variables
-    document.documentElement.style.setProperty(
-      "--services-first-highlights-progress",
-      "0"
-    );
-    document.documentElement.style.setProperty(
-      "--services-second-highlights-progress",
-      "0"
-    );
+    document.documentElement.style.setProperty('--services1-highlights-translateY', '0rem');
+    document.documentElement.style.setProperty('--services2-highlights-translateY', '0rem');
 
-    // Watch scroll and update progress using Locomotive's built-in progress tracking
     const handleScroll = (args: any) => {
       if (!args || !args.currentElements) {
         return;
       }
-      console.log(args.currentElements);
 
-      // Get progress from the services element using data-scroll-id
-      if (typeof args.currentElements["services1-section"] === "object") {
-        const rawProgress1 = args.currentElements["services1-section"].progress;
+      if (typeof args.currentElements['services1-section'] === 'object') {
+        const rawProgress1 = args.currentElements['services1-section'].progress;
+        const highlightsStickyProgress1 = Math.min(1, Math.max(0, rawProgress1 / 0.5));
+        const translateY1 = highlightsStickyProgress1 * -totalHighlightScrollDistRem1;
 
         document.documentElement.style.setProperty(
-          "--services1-progress",
-          rawProgress1.toString()
+          '--services1-highlights-translateY',
+          `${translateY1}rem`
         );
 
-        // Background color switch at 50% scroll
+        const newActiveIndex1 = Math.round(highlightsStickyProgress1 * (numHighlights1 - 1));
+        setActiveHighlightIndex1(newActiveIndex1);
+
         if (rawProgress1 >= 0.9) {
-          setBackgroundColor("bg-cyan");
+          setBackgroundColor('bg-cyan');
         } else {
-          setBackgroundColor("bg-beige");
+          setBackgroundColor('bg-beige');
         }
       }
 
-      if (typeof args.currentElements["services2-section"] === "object") {
-        const rawProgress2 = args.currentElements["services2-section"].progress;
+      if (typeof args.currentElements['services2-section'] === 'object') {
+        const rawProgress2 = args.currentElements['services2-section'].progress;
+        const highlightsStickyProgress2 = Math.min(1, Math.max(0, rawProgress2 / 0.5));
+        const translateY2 = highlightsStickyProgress2 * -totalHighlightScrollDistRem2;
 
         document.documentElement.style.setProperty(
-          "--services2-progress",
-          rawProgress2.toString()
+          '--services2-highlights-translateY',
+          `${translateY2}rem`
         );
+
+        const newActiveIndex2 = Math.round(highlightsStickyProgress2 * (numHighlights2 - 1));
+        setActiveHighlightIndex2(newActiveIndex2);
       }
     };
 
-    // Register scroll event handler
-    scroll.on("scroll", handleScroll);
+    scroll.on('scroll', handleScroll);
 
-    // Force a scroll update to initialize values
     setTimeout(() => {
       if (scroll) {
         scroll.update();
@@ -74,17 +90,20 @@ const Services = () => {
     }, 1000);
 
     return () => {
-      // Cleanup
+      scroll?.off('scroll', handleScroll);
+      setActiveHighlightIndex1(0);
+      setActiveHighlightIndex2(0);
+      document.documentElement.style.removeProperty('--services1-highlights-translateY');
+      document.documentElement.style.removeProperty('--services2-highlights-translateY');
     };
   }, [scroll]);
 
   return (
     <div
       className={`relative w-full overflow-hidden ${backgroundColor} transition-colors duration-1000`}
-      data-scroll
     >
       <div
-        className="relative h-[200dvh] w-full top-0 left-0 px-[8rem]"
+        className="relative h-[250dvh] w-full top-0 left-0"
         id="services1-sticky-target"
         data-scroll-id="services1-section"
         data-scroll-repeat
@@ -92,17 +111,21 @@ const Services = () => {
         data-scroll-offset="100%, 0"
       >
         <div
-          className="relative h-[100dvh] w-full top-0 left-0 px-[8rem] flex justify-center items-center"
+          className="absolute h-[100dvh] w-full top-0 left-0 flex justify-center items-center"
           data-scroll
           data-scroll-target="#services1-sticky-target"
           data-scroll-sticky
         >
-          <ServicesContent1 className="services-content-1 relative opacity-1 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]" />
+          <ServicesContent1
+            className="services-content-1 relative opacity-1 transition-opacity duration-1000 flex flex-row items-center gap-[18rem] w-full px-[26rem]"
+            activeHighlightIndex={activeHighlightIndex1}
+            highlights={inPersonHighlightsData}
+          />
         </div>
       </div>
 
       <div
-        className="relative h-[200dvh] w-full top-0 left-0 px-[8rem]"
+        className="relative h-[250dvh] w-full top-0 left-0"
         id="services2-sticky-target"
         data-scroll-id="services2-section"
         data-scroll-repeat
@@ -110,12 +133,16 @@ const Services = () => {
         data-scroll-offset="100%, 0"
       >
         <div
-          className="relative h-[100dvh] w-full top-0 left-0 px-[8rem] flex justify-center items-center"
+          className="absolute h-[100dvh] w-full top-0 left-0 flex justify-center items-center"
           data-scroll
           data-scroll-target="#services2-sticky-target"
           data-scroll-sticky
         >
-          <ServicesContent2 className="services-content-2 relative opacity-1 transition-opacity duration-1000 flex flex-row items-center gap-[18rem]" />
+          <ServicesContent2
+            className="services-content-2 relative opacity-1 transition-opacity duration-1000 flex flex-row items-center gap-[18rem] w-full px-[26rem]"
+            activeHighlightIndex={activeHighlightIndex2}
+            highlights={virtualHighlightsData}
+          />
         </div>
       </div>
     </div>

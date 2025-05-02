@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
-import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import { useEffect, useRef, useState } from 'react';
 
 const Hero = () => {
   const [isTextWhite, setIsTextWhite] = useState(true);
@@ -9,30 +9,20 @@ const Hero = () => {
   const contentRef = useRef<HTMLDivElement>(null);
   const { scroll } = useLocomotiveScroll();
 
-  // Set up scroll tracking
   useEffect(() => {
-    console.log("Hero effect running, scroll instance:", scroll);
-
-    // Wait for Locomotive Scroll instance to be ready
     if (!scroll) {
-      console.log("No Locomotive Scroll instance available yet");
       return;
     }
+    document.documentElement.style.setProperty('--hero-scroll-progress', '0');
+    document.documentElement.style.setProperty('--hero-scroll-blur', '0');
 
-    // Initialize CSS variable
-    document.documentElement.style.setProperty("--hero-scroll-progress", "0");
-    document.documentElement.style.setProperty("--hero-scroll-blur", "0");
-
-    // Watch scroll and update progress using Locomotive's built-in progress tracking
     const handleScroll = (args: any) => {
       if (!args || !args.currentElements) {
         return;
       }
 
-      // Get progress from the hero element using data-scroll-id
-      if (typeof args.currentElements["hero-section"] === "object") {
-        // Get progress value (0 to 1)
-        const rawProgress = args.currentElements["hero-section"].progress;
+      if (typeof args.currentElements['hero-section'] === 'object') {
+        const rawProgress = args.currentElements['hero-section'].progress;
 
         const adjustedProgress = Math.min(rawProgress / 0.5, 1);
         let blurProgress = 0;
@@ -49,48 +39,40 @@ const Hero = () => {
           blurProgress = 1 - adjustedProgress;
         }
 
-        document.documentElement.style.setProperty(
-          "--hero-scroll-blur",
-          blurProgress.toString()
-        );
+        document.documentElement.style.setProperty('--hero-scroll-blur', blurProgress.toString());
 
         document.documentElement.style.setProperty(
-          "--hero-scroll-progress",
+          '--hero-scroll-progress',
           adjustedProgress.toString()
         );
 
-        // Show content when 50% scrolled
         if (contentRef.current) {
           if (rawProgress >= 0.5) {
-            contentRef.current.classList.add("opacity-100");
-            contentRef.current.classList.remove("opacity-0");
+            contentRef.current.classList.add('opacity-100');
+            contentRef.current.classList.remove('opacity-0');
           } else {
-            contentRef.current.classList.remove("opacity-100");
-            contentRef.current.classList.add("opacity-0");
+            contentRef.current.classList.remove('opacity-100');
+            contentRef.current.classList.add('opacity-0');
           }
         }
       }
     };
 
-    // Register scroll event handler
-    scroll.on("scroll", handleScroll);
+    scroll.on('scroll', handleScroll);
 
-    // Force a scroll update to initialize values
     setTimeout(() => {
       if (scroll) {
         scroll.update();
       }
     }, 1000);
 
-    return () => {
-      // Cleanup
-    };
-  }, [scroll]); // Depend on scroll instead of scrollRef
+    return () => {};
+  }, [scroll]);
 
   return (
     <div
       className={`relative h-[250svh] w-full bg-beige transition-color duration-1000 ${
-        isTextWhite ? "text-white" : "text-black"
+        isTextWhite ? 'text-white' : 'text-black'
       }`}
       ref={stickyTargetRef}
       id="hero-sticky-target"
@@ -108,7 +90,7 @@ const Hero = () => {
         <div className="background-video absolute max-w-full max-h-full">
           <iframe
             src="https://player.vimeo.com/video/1080593161?h=9906b87f77&autoplay=1&loop=1&background=1&muted=1"
-            className="absolute top-1/2 left-1/2 w-full h-[56.25%] min-w-[177.77%] transform translate-x-[-50%] translate-y-[-50%] pointer-events-none -z-100"
+            className="absolute top-1/2 left-1/2 w-dvw h-[56.25vw] min-w-[177.77vh] min-h-[95dvh] transform translate-x-[-50%] translate-y-[-50%] pointer-events-none -z-100"
             allow="autoplay; fullscreen; picture-in-picture"
             loading="eager"
             title="Hero video"
@@ -228,7 +210,7 @@ const Hero = () => {
             </span>
             <span
               className={`tm absolute top-0 left-[100%] text-[3.5em] ${
-                isTextWhite ? "opacity-100" : "opacity-0"
+                isTextWhite ? 'opacity-100' : 'opacity-0'
               }`}
             >
               TM
@@ -240,9 +222,9 @@ const Hero = () => {
           className="absolute mt-[50em] md:mt-[32em] opacity-0 transition-opacity duration-1000 w-full"
         >
           <p className="font-body-text px-[24px] md:px-0 max-w-full md:max-w-[77rem] mx-auto w-full text-center">
-            This is wellness reimagined as a lifestyle — where performance meets
-            culture. Science-backed personalized protocols live alongside
-            curated spaces built to support both your biology and your ambition.
+            This is wellness reimagined as a lifestyle — where performance meets culture.
+            Science-backed personalized protocols live alongside curated spaces built to support
+            both your biology and your ambition.
           </p>
         </div>
       </div>

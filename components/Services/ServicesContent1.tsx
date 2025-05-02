@@ -1,42 +1,62 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-const ServicesContent1 = ({ className }: { className: string }) => {
-  const inPersonHighlights = [
-    "Advanced Diagnostics",
-    "Hyperbaric Chamber",
-    "Cold Plunge & Sauna",
-    "IV & Exosome Therapies",
-  ];
+interface ServicesContent1Props {
+  className: string;
+  activeHighlightIndex: number;
+  highlights: string[];
+}
 
+const ServicesContent1 = ({
+  className,
+  activeHighlightIndex,
+  highlights,
+}: ServicesContent1Props) => {
   return (
     <div className={className}>
-      <div className="content-left w-[77rem]] max-w-full">
-        <h2 className="font-h2 mb-[8rem]">
+      <div className="content-left w-full text-black">
+        <h2 className="font-h2 mb-[8rem] max-w-[77rem] w-full">
           The future of wellness has a guest list
           <span>— And it starts in Miami</span>
         </h2>
 
-        <p className="font-body-text mb-[8rem]">
-          Designed for those who expect their biology to keep up with their
-          ambition, we've created a high-performance ecosystem where
-          bio-optimization and deep personal care are non-negotiables. Our team
-          of MDs and performance experts combine advanced diagnostics with
-          breakthrough interventions to help you feel sharper, recover faster,
-          and live longer.
+        <p className="font-body-text mb-[8rem] max-w-[77rem] w-full">
+          Designed for those who expect their biology to keep up with their ambition, we've created
+          a high-performance ecosystem where bio-optimization and deep personal care are
+          non-negotiables. Our team of MDs and performance experts combine advanced diagnostics with
+          breakthrough interventions to help you feel sharper, recover faster, and live longer.
         </p>
 
-        <div className="key-highlights">
-          <h3 className="font-din text-[2.2rem] font-medium uppercase mb-[2rem] text-black">
+        <div className="relative">
+          <h3 className="font-din text-[20px] font-medium uppercase mb-[4rem] text-black tracking-wider">
             KEY HIGHLIGHTS:
           </h3>
 
-          <div className="highlights-carousel relative overflow-hidden">
-            <div className="in-person-highlights relative inline-flex flex-col">
-              {inPersonHighlights.map((highlight, index) => (
-                <span key={index} className="block pb-[2rem] font-body-text">
-                  {highlight}
-                </span>
-              ))}
+          <div className="absolute top-[calc(1em + 8rem)] left-[11rem] w-full">
+            <div className="flex items-center highlights">
+              <span className="text-[7rem] font-light leading-none text-black/80"> ( </span>
+              <div className="h-[6rem] max-w-[54rem] w-full">
+                <ul
+                  className="transition-transform duration-300 ease-out"
+                  style={{ transform: `translateY(var(--services1-highlights-translateY, 0rem))` }}
+                >
+                  {highlights.map((highlight, index) => (
+                    <li
+                      key={index}
+                      className="h-[6rem] flex items-center justify-center text-center"
+                    >
+                      <span
+                        className={`font-din text-[32px] uppercase tracking-wider transition-opacity duration-300 ease-out
+                                    ${
+                                      index === activeHighlightIndex ? 'opacity-100' : 'opacity-30'
+                                    }`}
+                      >
+                        {highlight}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <span className="text-[7rem] font-light leading-none text-black/80"> ) </span>
             </div>
           </div>
         </div>

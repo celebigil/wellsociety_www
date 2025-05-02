@@ -1,0 +1,19 @@
+/* Styles for SocialLife component animation */
+
+.social-life-initial-content {
+  /* Apply transform based on CSS variable updated by JS */
+  /* Adjust -75% multiplier as needed for desired travel distance */
+  transform: translateY(calc(var(--social-life-progress, 0) * -75%));
+  /* Optional: Add a slight transition if scrub: 1 isn't perfectly smooth */
+  /* transition: transform 0.1s linear; */
+  will-change: transform, opacity; /* Keep performance hint */
+}
+
+.social-life-list-content {
+  /* Apply transform based on CSS variable updated by JS */
+  /* Adjust 50% multiplier as needed for starting position */
+  transform: translateY(calc((1 - var(--social-life-progress, 0)) * 50%));
+  /* Optional: Add a slight transition */
+  /* transition: transform 0.1s linear; */
+  will-change: transform, opacity; /* Keep performance hint */
+}

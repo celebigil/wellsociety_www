@@ -1,0 +1,9 @@
+.social-life-initial-content {
+  transform: translateY(calc(var(--social-life-progress, 0) * -75%));
+  will-change: transform, opacity;
+}
+
+.social-life-list-content {
+  transform: translateY(calc((1 - var(--social-life-progress, 0)) * 50%));
+  will-change: transform, opacity;
+}

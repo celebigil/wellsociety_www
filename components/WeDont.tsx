@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
-import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import { useEffect, useRef } from 'react';
 
 const carouselWords = [
-  "basic wellness",
-  "surface level",
-  "green juice",
-  "fluff",
-  "average",
-  "trends",
-  "yoga",
+  'basic wellness',
+  'surface level',
+  'green juice',
+  'fluff',
+  'average',
+  'trends',
+  'yoga',
 ];
 
 const WeDont = () => {
@@ -18,64 +18,49 @@ const WeDont = () => {
   const contentRef = useRef<HTMLDivElement>(null);
   const { scroll } = useLocomotiveScroll();
 
-  // Set up scroll tracking
   useEffect(() => {
-    console.log("WeDont effect running, scroll instance:", scroll);
-
-    // Wait for Locomotive Scroll instance to be ready
     if (!scroll) {
-      console.log("No Locomotive Scroll instance available yet");
       return;
     }
 
-    // Initialize CSS variable
-    document.documentElement.style.setProperty("--wedont-scroll-progress", "0");
+    document.documentElement.style.setProperty('--wedont-scroll-progress', '0');
 
-    // Watch scroll and update progress using Locomotive's built-in progress tracking
     const handleScroll = (args: any) => {
       if (!args || !args.currentElements) {
         return;
       }
 
-      // Get progress from the WeDont element using data-scroll-id
-      if (typeof args.currentElements["wedont-section"] === "object") {
-        // Get progress value (0 to 1)
-        const rawProgress = args.currentElements["wedont-section"].progress;
+      if (typeof args.currentElements['wedont-section'] === 'object') {
+        const rawProgress = args.currentElements['wedont-section'].progress;
 
-        // Calculate adjusted progress similar to Hero component
         const adjustedProgress = Math.min(rawProgress / 0.5, 1);
 
         document.documentElement.style.setProperty(
-          "--wedont-scroll-progress",
+          '--wedont-scroll-progress',
           adjustedProgress.toString()
         );
 
-        // Show content when 50% scrolled
         if (contentRef.current) {
           if (rawProgress >= 0.5) {
-            contentRef.current.classList.add("opacity-100");
-            contentRef.current.classList.remove("opacity-0");
+            contentRef.current.classList.add('opacity-100');
+            contentRef.current.classList.remove('opacity-0');
           } else {
-            contentRef.current.classList.remove("opacity-100");
-            contentRef.current.classList.add("opacity-0");
+            contentRef.current.classList.remove('opacity-100');
+            contentRef.current.classList.add('opacity-0');
           }
         }
       }
     };
 
-    // Register scroll event handler
-    scroll.on("scroll", handleScroll);
+    scroll.on('scroll', handleScroll);
 
-    // Force a scroll update to initialize values
     setTimeout(() => {
       if (scroll) {
         scroll.update();
       }
     }, 1000);
 
-    return () => {
-      // Cleanup
-    };
+    return () => {};
   }, [scroll]);
 
   return (
@@ -96,7 +81,7 @@ const WeDont = () => {
       >
         <div className="wedont-content relative max-w-[80rem] mx-auto px-8">
           <h2
-            className="relative font-h1 text-[24px] md:text-[8.4rem] flex items-baseline justify-center h-[7rem] z-10 whitespace-nowrap"
+            className="relative font-h1 text-[24px] md:text-[8.4rem] flex items-baseline justify-center h-[13rem] z-10 whitespace-nowrap"
             data-scroll
             data-scroll-repeat
             data-scroll-offset="10%, 0"
@@ -105,10 +90,7 @@ const WeDont = () => {
             <span className="relative flex top-[0.1em]">
               <span className="relative text-[1.1em] top-[-0.1em]">(</span>
               <span className="words-carousel relative text-center px-[3rem]">
-                <div
-                  className="words relative inline-flex flex-col"
-                  data-scrolll
-                >
+                <div className="words relative inline-flex flex-col" data-scrolll>
                   {carouselWords.map((word, index) => (
                     <span
                       key={index}
@@ -130,8 +112,8 @@ const WeDont = () => {
             className="relative z-50 mt-[12rem] opacity-0 transition-opacity duration-1000"
           >
             <p className="font-body-text max-w-[77rem] mx-auto text-center">
-              We see aging as optional and optimization as essential. If you're
-              not interested in average, you're in the right place.
+              We see aging as optional and optimization as essential. If you're not interested in
+              average, you're in the right place.
             </p>
           </div>
         </div>

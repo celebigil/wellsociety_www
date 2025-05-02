@@ -1,60 +1,46 @@
-"use client";
+'use client';
 
-import { useEffect, useRef } from "react";
-import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
-import Image from "next/image";
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import Image from 'next/image';
+import { useEffect, useRef } from 'react';
 
 const Experience = () => {
   const { scroll } = useLocomotiveScroll();
   const horizontalRef = useRef<HTMLDivElement>(null);
 
-  // Set up scroll tracking
   useEffect(() => {
-    console.log("Experience effect running, scroll instance:", scroll);
-
-    // Wait for Locomotive Scroll instance to be ready
     if (!scroll) {
-      console.log("No Locomotive Scroll instance available yet");
       return;
     }
 
-    // Initialize CSS variable
-    document.documentElement.style.setProperty("--experience-progress", "0");
+    document.documentElement.style.setProperty('--experience-progress', '0');
 
-    // Watch scroll and update progress using Locomotive's built-in progress tracking
     const handleScroll = (args: any) => {
       if (!args || !args.currentElements) {
         return;
       }
 
-      // Get progress from the experience element using data-scroll-id
-      if (typeof args.currentElements["experience-section"] === "object") {
-        // Get progress value (0 to 1)
-        const rawProgress = args.currentElements["experience-section"].progress;
+      if (typeof args.currentElements['experience-section'] === 'object') {
+        const rawProgress = args.currentElements['experience-section'].progress;
 
-        // Calculate adjusted progress
         const adjustedProgress = Math.min(rawProgress, 1);
 
         document.documentElement.style.setProperty(
-          "--experience-progress",
+          '--experience-progress',
           adjustedProgress.toString()
         );
       }
     };
 
-    // Register scroll event handler
-    scroll.on("scroll", handleScroll);
+    scroll.on('scroll', handleScroll);
 
-    // Force a scroll update to initialize values
     setTimeout(() => {
       if (scroll) {
         scroll.update();
       }
     }, 1000);
 
-    return () => {
-      // Cleanup
-    };
+    return () => {};
   }, [scroll]);
 
   return (
@@ -103,12 +89,11 @@ const Experience = () => {
                     Fast-moving, forward-thinking, and built to keep up.
                   </h2>
                   <p className="font-body-text">
-                    Our members design their lives around performance. Here,
-                    wellness isn't a routine; it's a competitive edge. At Well
-                    Society, cellular health technologies, hyperbaric chambers,
-                    and peptide therapies live alongside curated lounges,
-                    connection-driven events, and spaces designed to restore
-                    your vitality and expand your network.
+                    Our members design their lives around performance. Here, wellness isn't a
+                    routine; it's a competitive edge. At Well Society, cellular health technologies,
+                    hyperbaric chambers, and peptide therapies live alongside curated lounges,
+                    connection-driven events, and spaces designed to restore your vitality and
+                    expand your network.
                   </p>
                 </div>
               </section>
