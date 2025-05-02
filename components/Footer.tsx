@@ -103,7 +103,7 @@ export default function Footer() {
             <h4 className="font-din text-[18px] lg:text-[2.2rem] uppercase mb-4">
               Contact
             </h4>
-            <ul className="space-y-2 font-body-text flex flex-col gap-[1rem]">
+            <ul className="space-y-2 font-body-text text-[12px] lg:text-[2rem] flex flex-col gap-[1rem]">
               <li>
                 <Link
                   href="mailto:hello@wellsociety.com"
