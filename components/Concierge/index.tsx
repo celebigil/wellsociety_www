@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, FormEvent } from "react";
 import Footer from "@/components/Footer";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 interface FormState {
   name: string;
@@ -23,6 +24,7 @@ export default function ConciergeForm() {
     success?: boolean;
     message?: string;
   }>({});
+  const isMobile = useIsMobile();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -131,7 +133,7 @@ export default function ConciergeForm() {
             onSubmit={handleSubmit}
             className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 lg:gap-y-6"
           >
-            <div className="flex flex-col gap-10 lg:gap-6">
+            <div className="flex flex-col gap-10 lg:gap-6 cform">
               <div>
                 <input
                   type="text"
@@ -163,15 +165,17 @@ export default function ConciergeForm() {
                   className="w-full bg-transparent font-body text-[16px] border border-white/40 rounded-full px-10 lg:px-6 py-6 text-white placeholder-white/70 focus:outline-none focus:border-white"
                 />
               </div>
-              <div className="mt-4">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="bg-white text-blue font-condensed text-[20px] font-medium px-12 w-[18rem] py-6 rounded-full inline-block hover:bg-gray-200 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
-                >
-                  {isSubmitting ? "Sending..." : "Send"}
-                </button>
-              </div>
+              {!isMobile && (
+                <div className="mt-4">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="bg-white text-blue font-condensed text-[20px] font-medium px-12 w-[18rem] py-6 rounded-full inline-block hover:bg-gray-200 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
+                  >
+                    {isSubmitting ? "Sending..." : "Send"}
+                  </button>
+                </div>
+              )}
             </div>
 
             <div>
@@ -185,6 +189,18 @@ export default function ConciergeForm() {
                 className="w-full h-full bg-transparent font-body text-[16px] border border-white/40 rounded-[20px] px-10 lg:px-6 py-12 lg:py-4 text-white placeholder-white/70 focus:outline-none focus:border-white resize-none"
               ></textarea>
             </div>
+
+            {isMobile && (
+              <div className="mt-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="bg-white text-blue font-condensed text-[20px] font-medium px-12 w-[18rem] py-6 rounded-full inline-block hover:bg-gray-200 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? "Sending..." : "Send"}
+                </button>
+              </div>
+            )}
           </form>
         </div>
       </section>
