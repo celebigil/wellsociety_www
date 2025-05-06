@@ -4,7 +4,7 @@
   height: 100%;
   z-index: 0;
   transform: scale(calc(1 + 0.2 * var(--experience-progress)))
-    translateX(calc(-1 * 10% * var(--experience-progress)));
+    translateX(calc(-1 * 8% * var(--experience-progress)));
   transform-origin: center;
   transition: transform 0.1s ease;
 }

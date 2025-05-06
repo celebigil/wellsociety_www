@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
-import { useModal } from "@/context/ModalContext";
-import { useEffect } from "react";
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import { useModal } from '@/context/ModalContext';
+import Image from 'next/image';
+import { useEffect } from 'react';
 
 const Membership = () => {
   const { scroll } = useLocomotiveScroll();
@@ -14,26 +14,26 @@ const Membership = () => {
       return;
     }
 
-    document.documentElement.style.setProperty("--membership-progress", "0");
+    document.documentElement.style.setProperty('--membership-progress', '0');
 
     const handleScroll = (args: any) => {
       if (!args || !args.currentElements) {
         return;
       }
 
-      if (typeof args.currentElements["membership-section"] === "object") {
-        const rawProgress = args.currentElements["membership-section"].progress;
+      if (typeof args.currentElements['membership-section'] === 'object') {
+        const rawProgress = args.currentElements['membership-section'].progress;
         // Adjust progress to scale properly during the 50vh sticky section
         const adjustedProgress = Math.min(rawProgress / 0.5, 1);
 
         document.documentElement.style.setProperty(
-          "--membership-progress",
+          '--membership-progress',
           adjustedProgress.toString()
         );
       }
     };
 
-    scroll.on("scroll", handleScroll);
+    scroll.on('scroll', handleScroll);
 
     setTimeout(() => {
       if (scroll) {
@@ -42,8 +42,8 @@ const Membership = () => {
     }, 1000);
 
     return () => {
-      scroll?.off("scroll", handleScroll);
-      document.documentElement.style.removeProperty("--membership-progress");
+      scroll?.off('scroll', handleScroll);
+      document.documentElement.style.removeProperty('--membership-progress');
     };
   }, [scroll]);
 
@@ -73,7 +73,7 @@ const Membership = () => {
             className="absolute inset-0 z-0"
             style={{
               transform: `scale(calc(1 + 0.1 * var(--membership-progress)))`,
-              transition: "transform 0.1s ease",
+              transition: 'transform 0.1s ease',
             }}
           />
         </div>
@@ -94,24 +94,22 @@ const Membership = () => {
             Social Wellness Club
           </h2>
 
-          <div
-            className="mt-8 flex items-center self-start h-[3.75rem] animate"
-            data-scroll
-            data-scroll-repeat
-          >
-            <span className="font-body-text relative mr-[1.1rem] text-[4rem] leading-none">
-              (
-            </span>
-            <button
-              onClick={openWaitlistModal}
-              className="nav-link text-[20px] uppercase tracking-[0.02em]
-                         transition-colors duration-300 hover:text-gray-300"
-            >
-              Click to join the waiting list
-            </button>
-            <span className="font-body-text relative ml-[1.1rem] text-[4rem] leading-none">
-              )
-            </span>
+          <div className="flex items-center mt-[15rem] lg:mt-[2rem]">
+            <div className="flex items-center animate overflow-hidden group">
+              <span className="font-condensed relative mr-[1.1rem] text-[48px] lg:text-[3rem] leading-none">
+                (
+              </span>
+              <button
+                onClick={openWaitlistModal}
+                className="font-din text-[16px] lg:text-[18px] uppercase leading-none tracking-[0.02em] duration-700 lg:group-hover:-translate-y-[27px] lg:h-[27px]"
+              >
+                <span className="block leading-normal">Click to join the waiting list</span>
+                <span className="block leading-normal">Click to join the waiting list</span>
+              </button>
+              <span className="font-condensed relative ml-[1.1rem] text-[48px] lg:text-[3rem] leading-none">
+                )
+              </span>
+            </div>
           </div>
         </div>
       </div>

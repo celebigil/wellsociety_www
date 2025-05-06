@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import { useState, FormEvent } from "react";
-import Footer from "@/components/Footer";
-import { useIsMobile } from "@/hooks/useIsMobile";
+import Footer from '@/components/Footer';
+import { useIsMobile } from '@/hooks/useIsMobile';
+import Image from 'next/image';
+import { FormEvent, useState } from 'react';
 
 interface FormState {
   name: string;
@@ -14,10 +14,10 @@ interface FormState {
 
 export default function ConciergeForm() {
   const [formState, setFormState] = useState<FormState>({
-    name: "",
-    lastName: "",
-    email: "",
-    message: "",
+    name: '',
+    lastName: '',
+    email: '',
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formStatus, setFormStatus] = useState<{
@@ -26,11 +26,9 @@ export default function ConciergeForm() {
   }>({});
   const isMobile = useIsMobile();
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormState((prev) => ({ ...prev, [name]: value }));
+    setFormState(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -40,7 +38,7 @@ export default function ConciergeForm() {
     if (!formState.email) {
       setFormStatus({
         success: false,
-        message: "Email is required",
+        message: 'Email is required',
       });
       return;
     }
@@ -48,7 +46,7 @@ export default function ConciergeForm() {
     if (!formState.message) {
       setFormStatus({
         success: false,
-        message: "Message is required",
+        message: 'Message is required',
       });
       return;
     }
@@ -57,10 +55,10 @@ export default function ConciergeForm() {
     setFormStatus({});
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
+      const response = await fetch('/api/contact', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(formState),
       });
@@ -68,27 +66,26 @@ export default function ConciergeForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Failed to send message");
+        throw new Error(data.message || 'Failed to send message');
       }
 
       // Success - clear form and show success message
       setFormState({
-        name: "",
-        lastName: "",
-        email: "",
-        message: "",
+        name: '',
+        lastName: '',
+        email: '',
+        message: '',
       });
 
       setFormStatus({
         success: true,
-        message: "Your message has been sent successfully!",
+        message: 'Your message has been sent successfully!',
       });
     } catch (error) {
-      console.error("Form submission error:", error);
+      console.error('Form submission error:', error);
       setFormStatus({
         success: false,
-        message:
-          error instanceof Error ? error.message : "Failed to send message",
+        message: error instanceof Error ? error.message : 'Failed to send message',
       });
     } finally {
       setIsSubmitting(false);
@@ -101,7 +98,7 @@ export default function ConciergeForm() {
         id="concierge"
         className="relative min-h-screen w-full py-24 flex items-center justify-center overflow-hidden"
       >
-        <div className="absolute inset-0 w-full h-full z-0">
+        <div className="absolute inset-0 w-full h-full z-0 animate" data-scroll>
           <Image
             src="/images/concierge.png"
             alt="Concierge background"
@@ -112,17 +109,16 @@ export default function ConciergeForm() {
           <div className="absolute inset-0 bg-black/30 z-10"></div>
         </div>
 
-        <div className="container mx-auto px-[6rem] lg:px-6 relative z-20 max-w-[1024px]">
-          <h2 className="font-condensed text-[32px] lg:text-[64px] text-white mb-12">
-            Contact Us
-          </h2>
+        <div
+          className="container mx-auto px-[6rem] lg:px-6 relative z-20 max-w-[1024px] animate"
+          data-scroll
+        >
+          <h2 className="font-condensed text-[32px] lg:text-[64px] text-white mb-12">Contact Us</h2>
 
           {formStatus.message && (
             <div
               className={`mb-6 p-4 rounded-lg ${
-                formStatus.success
-                  ? "bg-green-800/40 text-green-200"
-                  : "bg-red-800/40 text-red-200"
+                formStatus.success ? 'bg-green-800/40 text-green-200' : 'bg-red-800/40 text-red-200'
               }`}
             >
               {formStatus.message}
@@ -172,7 +168,7 @@ export default function ConciergeForm() {
                     disabled={isSubmitting}
                     className="bg-white text-blue font-condensed text-[20px] font-medium px-12 w-[18rem] py-6 rounded-full inline-block hover:bg-gray-200 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? "Sending..." : "Send"}
+                    {isSubmitting ? 'Sending...' : 'Send'}
                   </button>
                 </div>
               )}
@@ -197,7 +193,7 @@ export default function ConciergeForm() {
                   disabled={isSubmitting}
                   className="bg-white text-blue font-condensed text-[20px] font-medium px-12 w-[18rem] py-6 rounded-full inline-block hover:bg-gray-200 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
-                  {isSubmitting ? "Sending..." : "Send"}
+                  {isSubmitting ? 'Sending...' : 'Send'}
                 </button>
               </div>
             )}

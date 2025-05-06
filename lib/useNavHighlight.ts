@@ -1,39 +1,59 @@
-import { useState, useEffect } from 'react';
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import { useEffect, useState } from 'react';
 
 type NavSection = {
   id: string;
   name: string;
 };
 
-export function useNavHighlight(sections: NavSection[], threshold = 0.5) {
+export function useNavHighlight(sections: NavSection[]) {
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const { scroll } = useLocomotiveScroll();
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    
-    sections.forEach(({ id }) => {
-      const element = document.getElementById(id);
-      if (!element) return;
+    if (!scroll) return;
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
-          });
-        },
-        { threshold }
-      );
+    const handleScroll = () => {
+      const sectionElements = sections
+        .map(({ id }) => {
+          const element = document.getElementById(id);
+          if (!element) return null;
 
-      observer.observe(element);
-      observers.push(observer);
-    });
+          const rect = element.getBoundingClientRect();
+          return { id, top: rect.top, bottom: rect.bottom, height: rect.height };
+        })
+        .filter(Boolean);
+
+      if (sectionElements.length === 0) return;
+
+      const windowHeight = window.innerHeight;
+      let maxVisibleSection = { id: '', visiblePercentage: 0 };
+
+      sectionElements.forEach(section => {
+        if (!section) return;
+
+        const visibleTop = Math.max(0, section.top);
+        const visibleBottom = Math.min(windowHeight, section.bottom);
+        const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+        const visiblePercentage = visibleHeight / windowHeight;
+
+        if (visiblePercentage > maxVisibleSection.visiblePercentage) {
+          maxVisibleSection = { id: section.id, visiblePercentage };
+        }
+      });
+
+      if (maxVisibleSection.id && maxVisibleSection.visiblePercentage > 0.2) {
+        setActiveSection(maxVisibleSection.id);
+      }
+    };
+
+    scroll.on('scroll', handleScroll);
+    handleScroll();
 
     return () => {
-      observers.forEach((observer) => observer.disconnect());
+      scroll.off('scroll', handleScroll);
     };
-  }, [sections, threshold]);
+  }, [scroll, sections]);
 
   return activeSection;
-} 
+}

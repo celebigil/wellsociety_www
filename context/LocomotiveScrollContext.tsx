@@ -29,7 +29,7 @@ export function LocomotiveScrollProvider({ children }: { children: ReactNode }) 
           el: containerRef.current,
           smooth: true,
           multiplier: 1,
-          lerp: 0.1,
+          lerp: 0.03,
           getDirection: true,
           getSpeed: true,
           class: 'is-inview',

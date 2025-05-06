@@ -1,23 +1,20 @@
-"use client";
+'use client';
 
-import { useNavHighlight } from "@/lib/useNavHighlight";
-import { useLocomotiveScroll } from "@/context/LocomotiveScrollContext";
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import { useNavHighlight } from '@/lib/useNavHighlight';
 
 const sections = [
-  { id: "experience", name: "Experience" },
-  { id: "membership", name: "Membership" },
-  { id: "social-life", name: "Social Life" },
-  { id: "concierge", name: "Contact Us" },
+  { id: 'experience', name: 'Experience' },
+  { id: 'membership', name: 'Membership' },
+  { id: 'social-life', name: 'Social Life' },
+  { id: 'concierge', name: 'Contact Us' },
 ];
 
 export default function SideNav() {
   const activeSection = useNavHighlight(sections);
   const { scroll } = useLocomotiveScroll();
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    id: string
-  ) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     if (scroll) {
       scroll.scrollTo(`#${id}`, {
@@ -35,10 +32,8 @@ export default function SideNav() {
           <li key={id}>
             <a
               href={`#${id}`}
-              className={
-                activeSection === id ? "nav-link--active" : "nav-link ml-auto"
-              }
-              onClick={(e) => handleNavClick(e, id)}
+              className={activeSection === id ? 'nav-link--active' : 'nav-link ml-auto'}
+              onClick={e => handleNavClick(e, id)}
               data-scroll-to={`#${id}`}
             >
               {name}

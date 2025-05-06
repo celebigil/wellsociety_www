@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from 'next/image';
 
 interface ServicesContent1Props {
   className: string;
@@ -20,12 +20,10 @@ const ServicesContent1 = ({
         </h2>
 
         <p className="font-body-text mb-[8rem] max-w-[77rem] w-full">
-          Designed for those who expect their biology to keep up with their
-          ambition, we've created a high-performance ecosystem where
-          bio-optimization and deep personal care are non-negotiables. Our team
-          of MDs and performance experts combine advanced diagnostics with
-          breakthrough interventions to help you feel sharper, recover faster,
-          and live longer.
+          Designed for those who expect their biology to keep up with their ambition, we've created
+          a high-performance ecosystem where bio-optimization and deep personal care are
+          non-negotiables. Our team of MDs and performance experts combine advanced diagnostics with
+          breakthrough interventions to help you feel sharper, recover faster, and live longer.
         </p>
 
         <div className="relative">
@@ -35,10 +33,7 @@ const ServicesContent1 = ({
 
           <div className="absolute top-[calc(1em + 8rem)] left-[11rem] w-full">
             <div className="flex items-center highlights">
-              <span className="text-[7rem] font-light leading-none text-black/80">
-                {" "}
-                ({" "}
-              </span>
+              <span className="text-[7rem] font-light leading-none text-black/80"> ( </span>
               <div className="h-[6rem] max-w-[54rem] w-full">
                 <ul
                   className="transition-transform duration-300 ease-out "
@@ -46,29 +41,36 @@ const ServicesContent1 = ({
                     transform: `translateY(var(--services1-highlights-translateY, 0rem))`,
                   }}
                 >
-                  {highlights.map((highlight, index) => (
-                    <li
-                      key={index}
-                      className="h-[6rem] flex items-center justify-center text-center"
-                    >
-                      <span
-                        className={`font-din text-[16px] lg:text-[3rem] uppercase tracking-wider transition-opacity duration-300 ease-out
-                                    ${
-                                      index === activeHighlightIndex
-                                        ? "opacity-100"
-                                        : "opacity-30"
-                                    }`}
+                  {highlights.map((highlight, index) => {
+                    const distance = Math.abs(index - activeHighlightIndex);
+                    let opacity;
+                    if (distance === 0) {
+                      opacity = 1;
+                    } else if (distance === 1) {
+                      opacity = 0.4;
+                    } else if (distance === 2) {
+                      opacity = 0.1;
+                    } else {
+                      opacity = 0;
+                    }
+
+                    return (
+                      <li
+                        key={index}
+                        className="h-[6rem] flex items-center justify-center text-center"
                       >
-                        {highlight}
-                      </span>
-                    </li>
-                  ))}
+                        <span
+                          className="font-din text-[16px] lg:text-[2.25rem] uppercase tracking-wider transition-opacity duration-300 ease-out"
+                          style={{ opacity: opacity }}
+                        >
+                          {highlight}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
-              <span className="text-[7rem] font-light leading-none text-black/80">
-                {" "}
-                ){" "}
-              </span>
+              <span className="text-[7rem] font-light leading-none text-black/80"> ) </span>
             </div>
           </div>
         </div>
