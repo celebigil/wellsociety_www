@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import { useState, useRef, FormEvent, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 interface WaitlistModalProps {
   onClose: () => void;
 }
 
 const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [mounted, setMounted] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -21,37 +21,37 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
     setMounted(true);
 
     // Add body class to prevent scrolling when modal is open
-    document.body.classList.add("overflow-hidden");
+    document.body.classList.add('overflow-hidden');
 
     // Add escape key listener for accessibility
     const handleEscapeKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         onClose();
       }
     };
 
-    document.addEventListener("keydown", handleEscapeKey);
+    document.addEventListener('keydown', handleEscapeKey);
 
     // Clean up function
     return () => {
-      document.body.classList.remove("overflow-hidden");
-      document.removeEventListener("keydown", handleEscapeKey);
+      document.body.classList.remove('overflow-hidden');
+      document.removeEventListener('keydown', handleEscapeKey);
     };
   }, [onClose]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setError("");
+    setError('');
 
     try {
       // The Mailchimp audience ID from the user's request
-      const audienceId = "0303368b71";
+      const audienceId = '0303368b71';
 
-      const response = await fetch("/api/subscribe", {
-        method: "POST",
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           email,
@@ -63,12 +63,12 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Failed to subscribe");
+        throw new Error(data.message || 'Failed to subscribe');
       }
 
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred");
+      setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
       setIsSubmitting(false);
     }
@@ -94,7 +94,7 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
       aria-labelledby="modal-title"
     >
       <div
-        className="relative bg-white text-black rounded-lg shadow-xl w-full max-w-[50rem] mx-auto membership-modal-content
+        className="relative bg-white text-black rounded-3xl shadow-xl w-full max-w-[50rem] mx-auto membership-modal-content
                   overflow-hidden transition-transform duration-300 ease-in-out"
       >
         {/* Close button */}
@@ -111,10 +111,7 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
         <div className="p-6 sm:p-8 md:p-10">
           {submitted ? (
             <div className="text-center py-6">
-              <h2
-                id="modal-title"
-                className="font-condensed text-[32px] lg:text-[4rem] mb-[3rem]"
-              >
+              <h2 id="modal-title" className="font-condensed text-[32px] lg:text-[4rem] mb-[3rem]">
                 Thank You!
               </h2>
               <p className="mb-8 text-gray-700">
@@ -137,9 +134,7 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
               </h2>
 
               {error && (
-                <div className="bg-red-800/40 text-red-200 p-4 mb-6 rounded-lg">
-                  {error}
-                </div>
+                <div className="bg-red-800/40 text-red-200 p-4 mb-6 rounded-lg">{error}</div>
               )}
 
               <form onSubmit={handleSubmit}>
@@ -148,7 +143,7 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
                     type="text"
                     id="name"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={e => setName(e.target.value)}
                     required
                     placeholder="Name"
                     className="w-full bg-transparent font-body text-[16px] border border-black/40 rounded-full px-10 lg:px-6 py-6 text-black placeholder-black/70 focus:outline-none focus:border-black"
@@ -160,7 +155,7 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
                     type="email"
                     id="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={e => setEmail(e.target.value)}
                     required
                     placeholder="Email *"
                     className="w-full bg-transparent font-body text-[16px] border border-black/40 rounded-full px-10 lg:px-6 py-6 text-black placeholder-black/70 focus:outline-none focus:border-black"
@@ -181,7 +176,7 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
                     disabled={isSubmitting}
                     className="bg-black text-white font-condensed text-[20px] font-medium px-12 py-4 rounded-full inline-block hover:bg-gray-800 transition-colors duration-300 disabled:bg-gray-400 disabled:cursor-not-allowed order-1 sm:order-2"
                   >
-                    {isSubmitting ? "Submitting..." : "Join"}
+                    {isSubmitting ? 'Submitting...' : 'Join'}
                   </button>
                 </div>
               </form>

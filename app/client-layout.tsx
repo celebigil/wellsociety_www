@@ -83,8 +83,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   return (
     <>
-      <Logo />
       <LocomotiveScrollProvider>
+        <Logo />
         <ModalProvider>{children}</ModalProvider>
       </LocomotiveScrollProvider>
 

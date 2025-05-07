@@ -106,12 +106,12 @@ const Experience = () => {
         data-scroll-sticky
         data-scroll-target="#experience-sticky-target"
       >
-        <div className="experience-background absolute top-0 left-0 w-full h-full">
+        <div className="experience-background absolute top-0 left-0 w-full h-full blur-[2px] sm:blur-none">
           <Image
             src="/images/exp.png"
             alt="Well Society Experience"
             fill
-            className="object-cover animate"
+            className="object-cover animate scale-x-[-1] lg:scale-x-100"
             data-scroll
           />
         </div>
@@ -127,11 +127,11 @@ const Experience = () => {
               </section>
 
               <section className="experience-section second-section min-w-[100vw] h-[100dvh] flex items-center">
-                <div className="max-w-[77rem]  m-auto">
+                <div className="max-w-[50rem] lg:max-w-[77rem] my-auto mx-0 lg:m-auto">
                   <h2 className="font-h2 mb-[8rem]" data-scroll data-scroll-repeat>
                     Fast-moving, forward-thinking, and built to keep up.
                   </h2>
-                  <p className="font-body-text px-[8rem]" data-scroll data-scroll-repeat>
+                  <p className="font-body-text lg:px-[8rem]" data-scroll data-scroll-repeat>
                     Our members design their lives around performance. Here, wellness isn't a
                     routine; it's a competitive edge. At Well Society, cellular health technologies,
                     hyperbaric chambers, and peptide therapies live alongside curated lounges,

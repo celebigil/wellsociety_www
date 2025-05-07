@@ -34,7 +34,6 @@ export default function ConciergeForm() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    // Basic validation
     if (!formState.email) {
       setFormStatus({
         success: false,
@@ -69,7 +68,6 @@ export default function ConciergeForm() {
         throw new Error(data.message || 'Failed to send message');
       }
 
-      // Success - clear form and show success message
       setFormState({
         name: '',
         lastName: '',

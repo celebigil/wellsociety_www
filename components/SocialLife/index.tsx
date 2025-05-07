@@ -91,24 +91,24 @@ const SocialLife = () => {
             objectFit="cover"
             quality={90}
             priority
-            className="absolute inset-0 z-0"
+            className="absolute inset-0 z-0 object-[80%] lg:object-right blur-[2px] lg:blur-none"
           />
         </div>
 
-        <div className="relative z-20 w-full h-full flex flex-col justify-center px-8 lg:px-[23rem]">
+        <div className="relative z-20 w-full h-full flex flex-col justify-center px-[4rem] lg:px-[23rem]">
           <div
             ref={initialContentRef}
-            className="w-full social-life-initial-content animate !delay-75"
+            className="w-full social-life-initial-content animate"
             data-scroll
             style={{
               willChange: 'transform, opacity',
               transform: 'translateY(calc(var(--social-life-progress, 0) * -75%))',
             }}
           >
-            <h2 className="font-h2 mb-[8.5rem] text-black">
+            <h2 className="font-h2 mb-[8.5rem] max-w-[50rem] lg:max-w-[72rem] text-black">
               Where Ambition Gets <br /> Supported, Sharpened, and Extended
             </h2>
-            <p className="font-body-text text-black max-w-[72rem]">
+            <p className="font-body-text text-black max-w-[50rem] lg:max-w-[72rem]">
               Inside Well Society, you'll meet like-minded members on the same path — high-achievers
               who feel their health and purpose go hand in hand.
             </p>

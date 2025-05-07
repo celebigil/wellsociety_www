@@ -1,10 +1,24 @@
-"use client";
+'use client';
 
-import React from "react";
+import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
+import Link from 'next/link';
 
-export default function Logo() {
+const Logo = () => {
+  const { scroll } = useLocomotiveScroll();
+
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (scroll) {
+      scroll.scrollTo(0, { duration: 1000, easing: [0.25, 0.0, 0.35, 1.0] });
+    }
+  };
+
   return (
-    <div className="fixed top-[6rem] left-[6rem] z-50 mix-blend-difference">
+    <Link
+      href="/"
+      onClick={handleClick}
+      className="fixed top-[6rem] left-[6rem] z-50 mix-blend-difference"
+    >
       <svg
         className="w-[21.5rem] h-[3.6rem] max-w-full max-h-full"
         height="36"
@@ -89,6 +103,8 @@ export default function Logo() {
           fill="white"
         />
       </svg>
-    </div>
+    </Link>
   );
-}
+};
+
+export default Logo;

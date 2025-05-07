@@ -2,6 +2,7 @@
 
 import { useLocomotiveScroll } from '@/context/LocomotiveScrollContext';
 import { useModal } from '@/context/ModalContext';
+import { useIsMobile } from '@/hooks/useIsMobile';
 import { useEffect, useRef, useState } from 'react';
 
 const Hero = () => {
@@ -10,7 +11,7 @@ const Hero = () => {
   const contentRef = useRef<HTMLDivElement>(null);
   const { scroll } = useLocomotiveScroll();
   const { openWaitlistModal } = useModal();
-
+  const isMobile = useIsMobile();
   useEffect(() => {
     if (!scroll) {
       return;
@@ -229,22 +230,40 @@ const Hero = () => {
             both your biology and your ambition.
           </p>
 
-          <div className="flex items-center justify-center mt-[15rem] lg:mt-[2rem]">
-            <div className="flex items-center animate overflow-hidden group">
-              <span className="font-condensed relative mr-[1.1rem] text-[48px] lg:text-[3rem] leading-none">
-                (
-              </span>
-              <button
-                onClick={openWaitlistModal}
-                className="font-din text-[16px] lg:text-[18px] uppercase leading-none tracking-[0.02em] duration-700 lg:group-hover:-translate-y-[27px] lg:h-[27px]"
-              >
-                <span className="block leading-normal">Click to join the waiting list</span>
-                <span className="block leading-normal">Click to join the waiting list</span>
-              </button>
-              <span className="font-condensed relative ml-[1.1rem] text-[48px] lg:text-[3rem] leading-none">
-                )
-              </span>
-            </div>
+          <div
+            className="flex items-center justify-center mt-[15rem] lg:mt-[2rem] animate"
+            data-scroll
+          >
+            {isMobile ? (
+              <div className="flex items-center justify-center">
+                <button
+                  onClick={openWaitlistModal}
+                  className="text-black flex items-center font-condensed"
+                >
+                  <span className="mr-2 text-[48px] leading-none">(</span>
+                  <span className="text-black leading-none font-din tracking-[0.02em] text-[16px] uppercase">
+                    CLICK TO JOIN THE WAITING LIST
+                  </span>
+                  <span className="ml-2 text-[48px] leading-none">)</span>
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center animate overflow-hidden group">
+                <span className="font-condensed relative mr-[1.1rem] text-[48px] lg:text-[3rem] leading-none">
+                  (
+                </span>
+                <button
+                  onClick={openWaitlistModal}
+                  className="font-din text-[16px] lg:text-[18px] uppercase leading-none tracking-[0.02em] duration-700 lg:group-hover:-translate-y-[27px] lg:h-[27px]"
+                >
+                  <span className="block leading-normal">Click to join the waiting list</span>
+                  <span className="block leading-normal">Click to join the waiting list</span>
+                </button>
+                <span className="font-condensed relative ml-[1.1rem] text-[48px] lg:text-[3rem] leading-none">
+                  )
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </div>
