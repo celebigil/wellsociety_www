@@ -1,15 +1,15 @@
-'use client';
+"use client";
 
-import Concierge from '@/components/Concierge';
-import Experience from '@/components/Experience';
-import Hero from '@/components/Hero';
-import Membership from '@/components/Membership';
-import MobileHome from '@/components/MobileHome';
-import Services from '@/components/Services';
-import SideNav from '@/components/SideNav';
-import SocialLife from '@/components/SocialLife';
-import WeDont from '@/components/WeDont';
-import { useIsMobile } from '@/hooks/useIsMobile';
+import Concierge from "@/components/Concierge";
+import Experience from "@/components/Experience";
+import Hero from "@/components/Hero";
+import Membership from "@/components/Membership";
+import MobileHome from "@/components/MobileHome";
+import Services from "@/components/Services";
+import SideNav from "@/components/SideNav";
+import SocialLife from "@/components/SocialLife";
+import WeDont from "@/components/WeDont";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 export default function Home() {
   const isMobile = useIsMobile();
@@ -26,7 +26,11 @@ export default function Home() {
     <>
       <SideNav />
       <main className={`relative`}>
-        <section id="hero-video-container" className="relative" data-scroll-section>
+        <section
+          id="hero-video-container"
+          className="relative"
+          data-scroll-section
+        >
           <Hero />
         </section>
         <section id="wedont" className="relative" data-scroll-section>
@@ -40,9 +44,6 @@ export default function Home() {
         </section>
         <section id="membership" className="relative" data-scroll-section>
           <Membership />
-        </section>
-        <section id="social-life" className="relative" data-scroll-section>
-          <SocialLife />
         </section>
         <section id="concierge" className="relative" data-scroll-section>
           <Concierge />
