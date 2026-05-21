@@ -45,8 +45,7 @@ const WaitlistModal = ({ onClose }: WaitlistModalProps) => {
     setError('');
 
     try {
-      // The Mailchimp audience ID from the user's request
-      const audienceId = '0303368b71';
+      const audienceId = 'a4ee819a92';
 
       const response = await fetch('/api/subscribe', {
         method: 'POST',

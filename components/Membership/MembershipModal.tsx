@@ -26,7 +26,7 @@ const MembershipModal = ({ onClose }: MembershipModalProps) => {
     setError('');
 
     try {
-      const audienceId = '0303368b71';
+      const audienceId = 'a4ee819a92';
 
       const response = await fetch('/api/subscribe', {
         method: 'POST',
