@@ -91,13 +91,16 @@ const Hero = () => {
         data-scroll-target="#hero-sticky-target"
       >
         <div className="background-video absolute max-w-full max-h-full">
-          <iframe
-            src="https://player.vimeo.com/video/1080593161?h=9906b87f77&autoplay=1&loop=1&background=1&muted=1"
-            className="absolute top-1/2 left-1/2 w-dvw h-[56.25vw] min-w-[177.77vh] min-h-[95dvh] transform translate-x-[-50%] translate-y-[-50%] pointer-events-none -z-100"
-            allow="autoplay; fullscreen; picture-in-picture"
-            loading="eager"
-            title="Hero video"
-          ></iframe>
+          <video
+            src="https://storage.googleapis.com/well_society/statics/cosmos_1643057364.mp4"
+            className="absolute top-1/2 left-1/2 w-dvw h-[56.25vw] min-w-[177.77vh] min-h-[95dvh] transform translate-x-[-50%] translate-y-[-50%] pointer-events-none -z-100 object-cover"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
         </div>
         <div className="hero-content relative mt-[-30em] md:mt-0">
           <h1 className="hero-title relative flex text-[0.6vw] md:text-[1rem]">

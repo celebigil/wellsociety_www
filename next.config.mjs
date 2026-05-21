@@ -1,8 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  images: {
-    domains: ['player.vimeo.com'],
-  },
-};
+const nextConfig = {};
 
 export default nextConfig;
