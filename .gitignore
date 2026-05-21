@@ -23,6 +23,3 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Claude workspace docs — local-only, not part of upstream repo
-CLAUDE.md
-
