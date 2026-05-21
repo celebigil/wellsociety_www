@@ -15,6 +15,7 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.local
 .env.production
 
 # macOS-specific files
@@ -22,4 +23,13 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Cloudflare Pages build output (produced by `npx @cloudflare/next-on-pages`)
+.vercel/
+
+# wrangler local state
+.wrangler/
+
+# Claude workspace docs — local-only, not part of upstream repo
+CLAUDE.md
 

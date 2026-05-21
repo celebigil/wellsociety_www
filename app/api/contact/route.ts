@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 
+// Required by @cloudflare/next-on-pages — Cloudflare Pages runs Workers,
+// which only support the Edge runtime, not Node.
+export const runtime = "edge";
+
 interface ContactFormData {
   name: string;
   lastName?: string;
